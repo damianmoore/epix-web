@@ -19,6 +19,7 @@ import TextLink from '../TextLink.astro'
 
   <div class="copy">
     <div class="wrap">
+      <div class="motion"><MotionToggle /></div>
       <h1 id="headline">Your developer left. <span>We’ll take it from here.</span></h1>
       <div class="lower">
         <div class="pitch">
@@ -40,7 +41,6 @@ import TextLink from '../TextLink.astro'
           </ul>
         </div>
       </div>
-      <div class="motion"><MotionToggle /></div>
     </div>
   </div>
 </section>
@@ -121,7 +121,8 @@ import TextLink from '../TextLink.astro'
   }
   li a:hover { color: var(--lime); }
   li span { color: var(--haze); font-size: var(--caption); }
-  .motion { position: absolute; right: var(--page-margin); bottom: 8px; }
+  /* With the spheres it controls, just above the headline. */
+  .motion { position: absolute; right: var(--page-margin); bottom: calc(100% + 4px); }
   .copy .wrap { position: relative; }
 
   @media (max-width: 860px) {
@@ -137,6 +138,7 @@ import TextLink from '../TextLink.astro'
   /* A phone on its side: the button goes beside the words. */
   @media (max-height: 500px) and (min-width: 560px) {
     .hero { grid-template-rows: auto 16px auto; }
+    .motion { top: 0; bottom: auto; }
     .pitch { display: flex; flex: 1 1 100%; align-items: center; gap: 32px; max-width: none; }
     .pitch p { flex: 1; font-size: var(--body); }
     .actions { flex: none; margin-top: 0; }

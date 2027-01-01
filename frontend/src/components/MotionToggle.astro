@@ -7,8 +7,8 @@ import Play from '@lucide/astro/icons/play'
 
 <motion-toggle>
   <button type="button" hidden>
-    <span class="on"><Pause size={16} aria-hidden="true" />Pause motion</span>
-    <span class="off"><Play size={16} aria-hidden="true" />Play motion</span>
+    <span class="on"><Pause size={18} aria-hidden="true" /><span class="visually-hidden">Pause motion</span></span>
+    <span class="off"><Play size={18} aria-hidden="true" /><span class="visually-hidden">Play motion</span></span>
   </button>
 </motion-toggle>
 
@@ -21,6 +21,7 @@ import Play from '@lucide/astro/icons/play'
       if (!button) return
       const update = () => {
         this.dataset['motion'] = motionAllowed() ? 'on' : 'off'
+        button.title = motionAllowed() ? 'Pause motion' : 'Play motion'
       }
       button.addEventListener('click', () => setMotion(!motionAllowed()))
       onMotionChange(update)
@@ -34,17 +35,18 @@ import Play from '@lucide/astro/icons/play'
 
 <style>
   button {
-    min-height: 32px;
-    padding: 0 4px;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    color: var(--fog);
-    font: 500 var(--caption)/1 var(--font-text);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1.5px solid var(--control);
+    border-radius: 50%;
+    /* Dark enough to read on top of a lime ball. */
+    background: rgb(22 27 33 / .85);
+    color: var(--mist);
     cursor: pointer;
-    transition: color var(--quick);
+    transition: border-color var(--quick), color var(--quick);
   }
-  button:hover { color: var(--mist); }
-  span { display: none; align-items: center; gap: 8px; }
-  [data-motion='on'] .on, [data-motion='off'] .off { display: flex; }
+  button:hover { border-color: var(--lime); color: var(--lime); }
+  .on, .off { display: none; place-items: center; }
+  [data-motion='on'] .on, [data-motion='off'] .off { display: grid; }
 </style>

@@ -7,7 +7,7 @@ import Button from './Button.astro'
 ---
 
 <header class="wrap">
-  <a class="logo" href="/"><img src={logo.src} width="125" height="56" alt={site.name} /></a>
+  <a class="logo" href="/"><img src={logo.src} width="179" height="80" alt={site.name} /></a>
 
   <nav class="wide" aria-label="Main">
     {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -34,16 +34,19 @@ import Button from './Button.astro'
 
 <style>
   header {
-    --bar: 36px;
+    /* Any smaller and the name in the logo is harder to read than the menu. */
+    --logo: 80px;
+    --bar: 24px;
     position: relative;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 12px;
     padding-block: var(--bar);
   }
   .logo { flex: none; }
+  .logo img { width: auto; height: var(--logo); }
 
   .wide { display: flex; align-items: center; gap: clamp(20px, 2.5vw, 36px); }
   .wide > a, .menu > a {
@@ -78,8 +81,8 @@ import Button from './Button.astro'
     height: 100dvh;
     max-height: none;
     margin: 0;
-    /* Puts Close exactly where Menu was: 6px centres it beside the 56px logo. */
-    padding: calc(var(--bar) + 6px) var(--page-margin) 42px;
+    /* Puts Close, 44px tall, exactly where Menu was: centred beside the logo. */
+    padding: calc(var(--bar) + (var(--logo) - 44px) / 2) var(--page-margin) 42px;
     border: 0;
     background: var(--night);
     overflow-y: auto;
@@ -95,12 +98,12 @@ import Button from './Button.astro'
   }
   .call { display: grid; margin-top: 24px; }
 
-  @media (max-width: 1019px) {
+  @media (max-width: 1099px) {
     .wide { display: none; }
     .toggle { display: inline-flex; }
-    header { --bar: 24px; }
+    header { --logo: 72px; --bar: 16px; }
   }
   @media (max-height: 700px) {
-    header { --bar: 16px; }
+    header { --logo: 64px; --bar: 12px; }
   }
 </style>
