@@ -34,6 +34,9 @@ export const TRAIL_MIN_WIDTH = 760
  */
 export const TRAIL_OVERHANG = 0.68
 
+/** Wider pages than this don't make the trail outgrow its stage any further. */
+export const TRAIL_OVERHANG_MAX_WIDTH = 1920
+
 /** One ball per step, first step first. */
 export const STEPS_TALL: Arrangement = {
   width: 520,

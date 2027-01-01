@@ -1,4 +1,4 @@
-import { TRAIL, TRAIL_MIN_WIDTH, TRAIL_OVERHANG } from '../arrangements'
+import { TRAIL, TRAIL_MIN_WIDTH, TRAIL_OVERHANG, TRAIL_OVERHANG_MAX_WIDTH } from '../arrangements'
 import { clamp, follow } from '../math'
 import type { Ball, SceneFactory } from '../types'
 
@@ -22,7 +22,7 @@ export const hero: SceneFactory = () => {
     update({ time, delta, width, stage, pointer }) {
       // Keep in step with the poster's size and position in Hero.astro.
       scale = Math.min(
-        Math.max(stage.height / TRAIL.height, (width / TRAIL.width) * TRAIL_OVERHANG),
+        Math.max(stage.height / TRAIL.height, (Math.min(width, TRAIL_OVERHANG_MAX_WIDTH) / TRAIL.width) * TRAIL_OVERHANG),
         Math.max(width, TRAIL_MIN_WIDTH) / TRAIL.width,
       )
       const top = stage.y + Math.max(0, (stage.height - TRAIL.height * scale) / 2)

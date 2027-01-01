@@ -58,7 +58,7 @@ import TextLink from '../TextLink.astro'
   .stage { grid-row: 2; position: relative; margin-bottom: 8px; container-type: size; }
   /* The same size and position as the WebGL trail. See scenes/hero.ts. */
   .stage :global(.poster) {
-    --trail: min(max(100cqw, 760px), max(288cqh, 68cqw));
+    --trail: min(max(100cqw, 760px), max(288cqh, min(68cqw, 1306px)));
     position: absolute;
     top: max(0px, 50cqh - var(--trail) / 5.76);
     right: 0;

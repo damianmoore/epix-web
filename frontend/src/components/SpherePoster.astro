@@ -10,6 +10,8 @@ interface Props {
 }
 
 const { arrangement: { width, height, balls }, align = 'xMidYMid meet', class: className } = Astro.props
+/** The closing section's giant ball. See `horizon` in the shader. */
+const isHorizon = (r: number) => r > 300
 const id = `sphere-${balls.length}-${width}`
 ---
 
@@ -28,16 +30,22 @@ const id = `sphere-${balls.length}-${width}`
       <stop offset=".86" stop-color="var(--lime-deep)" />
       <stop offset="1" stop-color="var(--moss)" />
     </radialGradient>
+    <radialGradient id={`${id}-horizon`}>
+      <stop offset=".62" stop-color="var(--lime)" />
+      <stop offset=".8" stop-color="var(--lime-deep)" />
+      <stop offset=".97" stop-color="var(--moss)" />
+      <stop offset="1" stop-color="var(--teal-glow)" stop-opacity=".7" />
+    </radialGradient>
     <radialGradient id={`${id}-glow`}>
-      <stop offset=".6" stop-color="var(--lime)" stop-opacity=".22" />
+      <stop offset=".6" stop-color="var(--lime)" stop-opacity=".18" />
       <stop offset="1" stop-color="var(--lime)" stop-opacity="0" />
     </radialGradient>
   </defs>
   {[...balls].reverse().map(({ x, y, r }) => (
     <>
-      <circle cx={x} cy={y} r={r * 1.5} fill={`url(#${id}-glow)`} />
-      <circle cx={x} cy={y} r={r} fill={`url(#${id})`} />
-      {r < 300 && <circle cx={x - r * 0.24} cy={y - r * 0.36} r={r * 0.24} fill="var(--mist)" opacity=".9" />}
+      {!isHorizon(r) && <circle cx={x} cy={y} r={r * 1.5} fill={`url(#${id}-glow)`} />}
+      <circle cx={x} cy={y} r={r} fill={`url(#${id}${isHorizon(r) ? '-horizon' : ''})`} />
+      {!isHorizon(r) && <circle cx={x - r * 0.24} cy={y - r * 0.36} r={r * 0.24} fill="var(--mist)" opacity=".9" />}
     </>
   ))}
 </svg>

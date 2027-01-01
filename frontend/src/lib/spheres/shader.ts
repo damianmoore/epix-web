@@ -1,8 +1,5 @@
 export const MAX_BALLS = 12
 
-/** A first ball with a radius above this, in world units, is drawn as a horizon. */
-const HORIZON_RADIUS = '1.1'
-
 export const VERTEX = `#version 300 es
 in vec2 p;
 void main() { gl_Position = vec4(p, 0., 1.); }`
@@ -21,6 +18,7 @@ uniform vec2 uRes;
 uniform float uPx;      // world units per device pixel
 uniform vec4 uB[MAX];   // xyz, radius
 uniform int uN;
+uniform int uHorizon;   // the ball drawn as a horizon, or -1
 uniform float uK;
 uniform vec3 uLight;
 uniform vec3 uLime;
@@ -54,18 +52,20 @@ vec3 normal(vec3 p) {
   return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx));
 }
 
-// The soft lime halo around each ball. Premultiplied alpha.
+// The soft lime halo around each ball: bright at the edge, then a long fade with no visible end.
 vec4 glow(vec2 uv) {
   float clear = 1.;
   for (int i = 0; i < MAX; i++) {
     if (i >= uN) break;
-    float r = min(uB[i].w, .5);
+    float r = min(uB[i].w, i == uHorizon ? .22 : .5);
     float d = max(length(uv - uB[i].xy) - uB[i].w, 0.) / r;
-    clear *= 1. - .24 * exp(-d * d * 5.);
+    float fade = 1. - smoothstep(0., 2.4, d);
+    clear *= 1. - (.16 * exp(-d * 7.) + .13 * exp(-d * 2.2)) * fade;
   }
   // A little grain stops the fade from banding on dark colours.
-  float a = max(1. - clear + (hash(gl_FragCoord.xy) - .5) / 128., 0.) * step(.004, 1. - clear);
-  return vec4(uLime * a, a);
+  float a = max(1. - clear + (hash(gl_FragCoord.xy) - .5) / 128. * smoothstep(0., .02, 1. - clear), 0.);
+  // Mostly added to what's behind it, as light would be. Covering it up turns the blue to olive.
+  return vec4(uLime * a, a * .35);
 }
 
 vec3 shade(vec3 n) {
@@ -90,9 +90,11 @@ vec3 shade(vec3 n) {
 vec3 horizon(vec3 n) {
   float q = sqrt(max(1. - n.z * n.z, 0.));
   vec3 c = mix(uLight, uLime, smoothstep(.3, .62, q));
-  c = mix(c, uDeep, smoothstep(.66, .86, q));
-  c = mix(c, uMoss, smoothstep(.85, .985, q));
-  return mix(c, mix(uTeal, uLight, smoothstep(.3, -.5, n.x)), smoothstep(.975, 1., q) * .55);
+  // The two fades overlap, so there is no flat band of either colour between them.
+  c = mix(c, uDeep, smoothstep(.62, .95, q));
+  c = mix(c, uMoss, smoothstep(.76, 1., q));
+  float rim = smoothstep(.95, 1., q);
+  return mix(c, mix(uTeal, uLight, smoothstep(.35, -.6, n.x)), rim * rim * rim * .7);
 }
 
 void main() {
@@ -118,7 +120,8 @@ void main() {
   float cover = 1. - smoothstep(uPx * .25, uPx * 1.5, md);
   if (cover <= 0.) { o = bg; return; }
   vec3 p = ro - vec3(0., 0., mt);
-  vec3 n = normal(p);
-  bool huge = uB[0].w > ${HORIZON_RADIUS} && length(p - uB[0].xyz) - uB[0].w < .01;
-  o = mix(bg, vec4(clamp(huge ? horizon(n) : shade(n), 0., 1.), 1.), cover);
+  bool huge = uHorizon >= 0 && length(p - uB[uHorizon].xyz) - uB[uHorizon].w < .01;
+  // The horizon's exact normal: sampling the surface is too coarse on a ball this big, and shows as grain.
+  vec3 c = huge ? horizon(normalize(p - uB[uHorizon].xyz)) : shade(normal(p));
+  o = mix(bg, vec4(clamp(c, 0., 1.), 1.), cover);
 }`

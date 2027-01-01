@@ -68,6 +68,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
   const uPx = uniform('uPx')
   const uB = uniform('uB')
   const uN = uniform('uN')
+  const uHorizon = uniform('uHorizon')
   const uK = uniform('uK')
 
   const data = new Float32Array(MAX_BALLS * 4)
@@ -87,10 +88,12 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
     draw(balls, merge) {
       const unit = 2 / height
       let count = 0
+      let horizon = -1
       for (const ball of balls) {
         if (count >= MAX_BALLS) break
         if (ball.r < 0.5) continue
         data.set([(ball.x - width / 2) * unit, 1 - ball.y * unit, (ball.z ?? 0) * unit, ball.r * unit], count * 4)
+        if (ball.horizon) horizon = count
         count++
       }
       gl.clearColor(0, 0, 0, 0)
@@ -99,6 +102,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<Rendere
       gl.uniform1f(uPx, 2 / canvas.height)
       gl.uniform4fv(uB, data)
       gl.uniform1i(uN, count)
+      gl.uniform1i(uHorizon, horizon)
       gl.uniform1f(uK, Math.max(merge * unit, 0.001))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },

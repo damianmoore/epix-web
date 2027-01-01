@@ -1,6 +1,13 @@
 import { STEPS_TALL, STEPS_WIDE } from '../arrangements'
-import { ease, follow, lerp } from '../math'
+import { clamp, ease, follow, lerp } from '../math'
 import type { Ball, SceneFactory } from '../types'
+
+/**
+ * A step's ball starts to rise when the step is this far down the screen, and is home by the second.
+ * Home must come before the panel stops sticking: see the space under the steps in Takeover.astro.
+ */
+const START = 0.88
+const HOME = 0.62
 
 /** The panel stays put while the steps scroll past, and one ball joins at each step. */
 export const takeover: SceneFactory = (section) => {
@@ -11,9 +18,13 @@ export const takeover: SceneFactory = (section) => {
   return {
     merge: () => 40 * scale,
     update({ time, delta, width, height, viewportHeight }) {
-      const line = viewportHeight * 0.66
-      const current = Math.max(0, steps.findLastIndex((step) => step.getBoundingClientRect().top < line))
-      steps.forEach((step, i) => step.toggleAttribute('data-reached', i <= current))
+      const arrived = steps.map((step, i) => {
+        if (i === 0) return 1
+        const progress = clamp((START - step.getBoundingClientRect().top / viewportHeight) / (START - HOME))
+        // With motion off a ball is either there or not.
+        return delta >= 1 ? Math.round(progress) : progress
+      })
+      steps.forEach((step, i) => step.toggleAttribute('data-reached', (arrived[i] ?? 0) >= 0.5))
 
       const layout = width > height ? STEPS_WIDE : STEPS_TALL
       scale = Math.min(width / layout.width, height / layout.height)
@@ -21,7 +32,7 @@ export const takeover: SceneFactory = (section) => {
       const top = (height - layout.height * scale) / 2
 
       return layout.balls.map((home, i): Ball => {
-        const amount = follow(joined[i] ?? 0, i <= current ? 1 : 0, 2.2, delta)
+        const amount = follow(joined[i] ?? 0, arrived[i] ?? 0, 7, delta)
         joined[i] = amount
         const t = ease(amount)
         return {

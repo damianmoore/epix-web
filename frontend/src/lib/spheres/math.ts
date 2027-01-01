@@ -7,6 +7,6 @@ export const ease = (t: number) => {
   return c * c * (3 - 2 * c)
 }
 
-/** Moves `current` toward `target` at a rate that doesn't depend on the frame rate. */
+/** Moves `current` toward `target` at a rate that doesn't depend on the frame rate. Lands at once while motion is off. */
 export const follow = (current: number, target: number, rate: number, delta: number) =>
-  current + (target - current) * (1 - Math.exp(-rate * delta))
+  delta >= 1 ? target : current + (target - current) * (1 - Math.exp(-rate * delta))

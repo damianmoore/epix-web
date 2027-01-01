@@ -51,7 +51,8 @@ import SpherePoster from '../SpherePoster.astro'
   .tall, .short { position: absolute; inset: 0; }
   .short { display: none; }
 
-  .steps { grid-column: 2; }
+  /* The space keeps the panel in place until the last ball is home. */
+  .steps { grid-column: 2; padding-bottom: 26svh; }
   li {
     display: flex;
     gap: 28px;
@@ -84,7 +85,7 @@ import SpherePoster from '../SpherePoster.astro'
     .panel { position: relative; top: 0; height: clamp(150px, 26svh, 220px); }
     .tall { display: none; }
     .short { display: block; }
-    .steps { margin-top: 12px; }
+    .steps { margin-top: 12px; padding-bottom: 0; }
     li { gap: 20px; padding-block: 36px; }
     li:first-child { border-top: 0; }
   }
