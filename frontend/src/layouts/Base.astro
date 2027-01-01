@@ -103,6 +103,15 @@ const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c')
   </body>
 </html>
 
+<script>
+  // Browsers paint one colour past both ends of the page, so switch it halfway down, where it can't be seen.
+  const root = document.documentElement
+  const update = () => root.toggleAttribute('data-lower-half', scrollY > (root.scrollHeight - innerHeight) / 2)
+  addEventListener('scroll', update, { passive: true })
+  addEventListener('resize', update)
+  update()
+</script>
+
 <style>
   .skip {
     position: absolute;

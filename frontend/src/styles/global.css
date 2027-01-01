@@ -4,12 +4,15 @@
 
 html {
   color-scheme: dark;
-  /* Shows when the page is pulled past its end, so it matches the footer. */
-  background: var(--pitch);
+  /* Shows when the page is pulled past its top or bottom. Base.astro sets data-lower-half. */
+  background: var(--night);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 2rem;
 }
+
+/* Matches the footer. */
+html[data-lower-half] { background: var(--pitch); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
