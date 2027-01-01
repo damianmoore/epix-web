@@ -5,7 +5,7 @@ start:
 	docker compose up
 
 restart:
-	docker compose restart epixweb
+	docker compose restart epix-web
 
 shell:
-	docker compose exec epixweb bash
+	docker compose exec epix-web bash
