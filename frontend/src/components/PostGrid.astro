@@ -1,0 +1,50 @@
+---
+import type { PostSummary } from '../lib/api'
+import PostCard from './PostCard.astro'
+
+/** Cards of different heights packed into columns, still in date order. A plain grid without JavaScript. */
+interface Props {
+  posts: PostSummary[]
+}
+
+const { posts } = Astro.props
+---
+
+<post-grid>
+  <ul class="grid">{posts.map((post) => <PostCard post={post} />)}</ul>
+</post-grid>
+
+<script>
+  const GAP = 30
+
+  class PostGrid extends HTMLElement {
+    connectedCallback() {
+      const grid = this.querySelector<HTMLElement>('.grid')
+      if (!grid) return
+      const cards = [...grid.children] as HTMLElement[]
+      const pack = () => {
+        const heights = cards.map((card) => card.offsetHeight)
+        cards.forEach((card, i) => {
+          card.style.gridRowEnd = `span ${(heights[i] ?? 0) + GAP}`
+        })
+      }
+      // Rows of 1px, with each card spanning its own height plus the gap.
+      grid.classList.add('packed')
+      pack()
+      new ResizeObserver(pack).observe(grid)
+      void document.fonts.ready.then(pack)
+    }
+  }
+
+  customElements.define('post-grid', PostGrid)
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    align-items: start;
+    gap: 30px;
+  }
+  .packed { grid-auto-rows: 1px; row-gap: 0; }
+</style>

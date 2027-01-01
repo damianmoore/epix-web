@@ -1,0 +1,42 @@
+---
+import { work } from '../../data/home'
+import TextLink from '../TextLink.astro'
+---
+
+<section id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="work-title">Seventeen years of other people’s production</h2>
+      <TextLink href="/about">See all work</TextLink>
+    </div>
+    <ul class="rows">
+      {work.map(({ client, text, years }) => (
+        <li><h3>{client}</h3><p>{text}</p><span>{years}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { padding-block: 40px clamp(5rem, 9.7vw, 8.75rem); }
+  .wrap { display: grid; grid-template-columns: 380fr 804fr; gap: 48px var(--column-gap); }
+  h2 { margin-bottom: 24px; font-size: var(--heading-2); letter-spacing: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 230px 1fr 110px;
+    align-items: baseline;
+    gap: 4px 32px;
+    padding-block: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+  h3 { font-size: var(--title); line-height: 1.2; }
+  p { max-width: 420px; line-height: 1.45; }
+  span { color: var(--haze); font-size: var(--caption); text-align: right; }
+  @media (max-width: 1120px) {
+    .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    li { grid-template-columns: 1fr; }
+    span { text-align: left; }
+  }
+</style>

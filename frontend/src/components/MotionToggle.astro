@@ -1,0 +1,50 @@
+---
+import Pause from '@lucide/astro/icons/pause'
+import Play from '@lucide/astro/icons/play'
+
+/** Pauses the spheres everywhere. Needed because they move on their own (WCAG 2.2.2). */
+---
+
+<motion-toggle>
+  <button type="button" hidden>
+    <span class="on"><Pause size={16} aria-hidden="true" />Pause motion</span>
+    <span class="off"><Play size={16} aria-hidden="true" />Play motion</span>
+  </button>
+</motion-toggle>
+
+<script>
+  import { motionAllowed, onMotionChange, setMotion } from '../lib/spheres/motion'
+
+  class MotionToggle extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')
+      if (!button) return
+      const update = () => {
+        this.dataset['motion'] = motionAllowed() ? 'on' : 'off'
+      }
+      button.addEventListener('click', () => setMotion(!motionAllowed()))
+      onMotionChange(update)
+      update()
+      button.hidden = false
+    }
+  }
+
+  customElements.define('motion-toggle', MotionToggle)
+</script>
+
+<style>
+  button {
+    min-height: 32px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--fog);
+    font: 500 var(--caption)/1 var(--font-text);
+    cursor: pointer;
+    transition: color var(--quick);
+  }
+  button:hover { color: var(--mist); }
+  span { display: none; align-items: center; gap: 8px; }
+  [data-motion='on'] .on, [data-motion='off'] .off { display: flex; }
+</style>

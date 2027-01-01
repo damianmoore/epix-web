@@ -1,0 +1,19 @@
+---
+import TextLink from '../components/TextLink.astro'
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="Page not found" noindex>
+  <div class="wrap">
+    <h1>There’s nothing at this address</h1>
+    <p>The page may have moved, or the link may be wrong.</p>
+    <p class="links"><TextLink href="/">Go to the homepage</TextLink><TextLink href="/projects">See projects and notes</TextLink></p>
+  </div>
+</Base>
+
+<style>
+  .wrap { padding-block: clamp(3rem, 8vw, 8rem); }
+  h1 { max-width: 800px; }
+  p { margin-top: 24px; font-size: var(--lead); }
+  .links { display: flex; flex-wrap: wrap; gap: 16px 32px; }
+</style>

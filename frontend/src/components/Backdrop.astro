@@ -1,0 +1,51 @@
+---
+/** The dark blue and teal light behind the spheres. Plain gradients, so it costs nothing to paint. */
+interface Props {
+  variant: 'hero' | 'panel' | 'strip' | 'closing'
+}
+
+const { variant } = Astro.props
+const motes = variant === 'hero'
+  ? [[9, 17.6, 3], [36, 13.9, 2], [48, 51.8, 2.5], [61, 13, 1.5], [75.7, 56.5, 3], [82, 12, 2], [23.6, 48, 1.5]]
+  : []
+---
+
+<div class:list={['backdrop', variant]} aria-hidden="true">
+  {motes.length > 0 && (
+    <svg width="100%" height="100%">
+      {motes.map(([x, y, r]) => <circle cx={`${x}%`} cy={`${y}%`} r={r} />)}
+    </svg>
+  )}
+</div>
+
+<style>
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    --blue: 30 68 112;
+    --teal: 61 226 221;
+  }
+  .hero {
+    background:
+      radial-gradient(56% 62% at 86% 8%, rgb(var(--blue) / .9), rgb(var(--blue) / .55) 40%, rgb(var(--blue) / .16) 75%, transparent),
+      radial-gradient(36% 34% at 36% 42%, rgb(var(--teal) / .13), rgb(var(--teal) / .06) 55%, transparent);
+  }
+  .panel {
+    background:
+      radial-gradient(95% 62% at 8% 6%, rgb(var(--blue) / .95), rgb(var(--blue) / .5) 45%, transparent),
+      radial-gradient(80% 50% at 100% 62%, rgb(var(--teal) / .13), transparent),
+      var(--dusk);
+  }
+  .strip {
+    background:
+      radial-gradient(46% 130% at 100% 0%, rgb(var(--blue) / .95), rgb(var(--blue) / .4) 50%, transparent),
+      radial-gradient(42% 90% at 52% 110%, rgb(var(--teal) / .15), transparent),
+      var(--dusk);
+  }
+  .closing {
+    background:
+      radial-gradient(52% 50% at 4% 62%, rgb(var(--blue) / .85), rgb(var(--blue) / .4) 50%, transparent),
+      radial-gradient(56% 48% at 92% 72%, rgb(var(--teal) / .18), rgb(var(--teal) / .07) 55%, transparent);
+  }
+  circle { fill: var(--lime-light); opacity: .7; }
+</style>

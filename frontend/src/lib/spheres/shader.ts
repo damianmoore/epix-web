@@ -1,0 +1,124 @@
+export const MAX_BALLS = 12
+
+/** A first ball with a radius above this, in world units, is drawn as a horizon. */
+const HORIZON_RADIUS = '1.1'
+
+export const VERTEX = `#version 300 es
+in vec2 p;
+void main() { gl_Position = vec4(p, 0., 1.); }`
+
+/**
+ * Raymarched metaballs with a glossy, liquid surface.
+ *
+ * World space: y runs -1 (bottom) to 1 (top), x runs -aspect to aspect, and the camera looks
+ * straight down -z. The colours are the style guide's, passed in from the CSS custom properties.
+ * Everything that isn't a ball or its glow stays transparent: the backdrop behind is plain CSS.
+ */
+export const FRAGMENT = `#version 300 es
+precision highp float;
+#define MAX ${MAX_BALLS}
+uniform vec2 uRes;
+uniform float uPx;      // world units per device pixel
+uniform vec4 uB[MAX];   // xyz, radius
+uniform int uN;
+uniform float uK;
+uniform vec3 uLight;
+uniform vec3 uLime;
+uniform vec3 uDeep;
+uniform vec3 uMoss;
+uniform vec3 uTeal;
+uniform vec3 uMist;
+out vec4 o;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+// Smooth union of every ball. Small balls merge over a shorter distance, or they would swell.
+float map(vec3 p) {
+  float d = 1e3;
+  for (int i = 0; i < MAX; i++) {
+    if (i >= uN) break;
+    float di = length(p - uB[i].xyz) - uB[i].w;
+    float k = min(uK, uB[i].w * .9);
+    float h = clamp(.5 + .5 * (d - di) / k, 0., 1.);
+    d = mix(d, di, h) - k * h * (1. - h);
+  }
+  return d;
+}
+
+vec3 normal(vec3 p) {
+  const vec2 e = vec2(1., -1.) * .003;
+  return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx));
+}
+
+// The soft lime halo around each ball. Premultiplied alpha.
+vec4 glow(vec2 uv) {
+  float clear = 1.;
+  for (int i = 0; i < MAX; i++) {
+    if (i >= uN) break;
+    float r = min(uB[i].w, .5);
+    float d = max(length(uv - uB[i].xy) - uB[i].w, 0.) / r;
+    clear *= 1. - .24 * exp(-d * d * 5.);
+  }
+  // A little grain stops the fade from banding on dark colours.
+  float a = max(1. - clear + (hash(gl_FragCoord.xy) - .5) / 128., 0.) * step(.004, 1. - clear);
+  return vec4(uLime * a, a);
+}
+
+vec3 shade(vec3 n) {
+  const vec3 V = vec3(0., 0., 1.);
+  vec3 L = normalize(vec3(-.45, .7, .55));   // always lit from the top left
+  float d = smoothstep(-.6, 1., dot(n, L));
+  vec3 c = mix(mix(uDeep, uMoss, .7), uDeep, smoothstep(0., .28, d));
+  c = mix(c, uLime, smoothstep(.16, .5, d));
+  c = mix(c, uLight, smoothstep(.6, 1., d) * .75);
+
+  // Reflections at the rim: teal from the lower right, lime light from above.
+  float fresnel = pow(1. - max(n.z, 0.), 2.6);
+  vec3 env = mix(uTeal, uLight, smoothstep(-.35, .6, dot(n.xy, normalize(vec2(-.6, .8)))));
+  c = mix(c, env, fresnel * .7);
+
+  float h = dot(n, normalize(L + V));
+  return mix(c, uMist, smoothstep(.955, .975, h) * .9);
+}
+
+// The closing section's ball is so big that it reads as a horizon, not as a glossy ball. It gets the
+// style guide's gradient instead: dark at the rim, brighter toward the middle.
+vec3 horizon(vec3 n) {
+  float q = sqrt(max(1. - n.z * n.z, 0.));
+  vec3 c = mix(uLight, uLime, smoothstep(.3, .62, q));
+  c = mix(c, uDeep, smoothstep(.66, .86, q));
+  c = mix(c, uMoss, smoothstep(.85, .985, q));
+  return mix(c, mix(uTeal, uLight, smoothstep(.3, -.5, n.x)), smoothstep(.975, 1., q) * .55);
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy * 2. - uRes) / uRes.y;
+  vec4 bg = glow(uv);
+
+  float near = 1e3;
+  for (int i = 0; i < MAX; i++) {
+    if (i >= uN) break;
+    near = min(near, length(uv - uB[i].xy) - uB[i].w);
+  }
+  if (near > uK * .5 + uPx * 2.) { o = bg; return; }
+
+  // Orthographic march down -z, remembering the closest approach for a soft edge.
+  vec3 ro = vec3(uv, 3.);
+  float t = 0., md = 1e3, mt = 0.;
+  for (int i = 0; i < 56; i++) {
+    float d = map(ro - vec3(0., 0., t));
+    if (d < md) { md = d; mt = t; }
+    if (d < uPx * .25 || t > 14.) break;
+    t += d;
+  }
+  float cover = 1. - smoothstep(uPx * .25, uPx * 1.5, md);
+  if (cover <= 0.) { o = bg; return; }
+  vec3 p = ro - vec3(0., 0., mt);
+  vec3 n = normal(p);
+  bool huge = uB[0].w > ${HORIZON_RADIUS} && length(p - uB[0].xyz) - uB[0].w < .01;
+  o = mix(bg, vec4(clamp(huge ? horizon(n) : shade(n), 0., 1.), 1.), cover);
+}`

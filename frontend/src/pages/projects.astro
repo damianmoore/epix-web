@@ -1,0 +1,26 @@
+---
+import PostGrid from '../components/PostGrid.astro'
+import Base from '../layouts/Base.astro'
+import { getPosts } from '../lib/api'
+
+export const prerender = false
+
+const posts = await getPosts()
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=600')
+---
+
+<Base
+  title="Projects and notes"
+  description="Side projects, experiments and notes by Damian Moore, going back to 2008."
+>
+  <div class="wrap">
+    <h1>Projects and notes</h1>
+    <p>Things Damian Moore has made, taken apart and written up since 2008.</p>
+    {posts.length > 0 ? <PostGrid posts={posts} /> : <p>Nothing here yet.</p>}
+  </div>
+</Base>
+
+<style>
+  .wrap { padding-block: clamp(2rem, 5vw, 4.5rem) var(--section-gap); }
+  p { margin-block: 20px clamp(36px, 4.4vw, 64px); font-size: var(--lead); line-height: 1.45; }
+</style>

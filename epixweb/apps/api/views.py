@@ -2,6 +2,7 @@ import json
 from time import sleep
 
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 import markdown
 
 from epixweb.apps.blog.models import Post
@@ -87,7 +88,7 @@ def posts(request):
 
 
 def blog(request, slug):
-    post = Post.objects.get(slug=slug)
+    post = get_object_or_404(Post, slug=slug)
 
     data = {
         'name':     post.title,
@@ -100,7 +101,7 @@ def blog(request, slug):
 
 
 def project(request, slug):
-    post = Project.objects.get(slug=slug)
+    post = get_object_or_404(Project, slug=slug)
 
     data = {
         'name':     post.title,

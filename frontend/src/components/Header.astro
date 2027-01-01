@@ -1,0 +1,99 @@
+---
+import Menu from '@lucide/astro/icons/menu'
+import X from '@lucide/astro/icons/x'
+import logo from '../assets/logo.svg'
+import { mainNav, site } from '../data/site'
+import Button from './Button.astro'
+---
+
+<header class="wrap">
+  <a class="logo" href="/"><img src={logo.src} width="125" height="56" alt={site.name} /></a>
+
+  <nav class="wide" aria-label="Main">
+    {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
+    <Button href="/#contact" variant="outline">Book a call</Button>
+  </nav>
+
+  <button class="toggle" type="button" popovertarget="menu"><Menu size={22} aria-hidden="true" />Menu</button>
+  <nav class="menu" id="menu" popover aria-label="Main">
+    <button class="toggle" type="button" popovertarget="menu" popovertargetaction="hide">
+      <X size={22} aria-hidden="true" />Close
+    </button>
+    {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
+    <div class="call"><Button href="/#contact">Book a call</Button></div>
+  </nav>
+</header>
+
+<script>
+  // Links to a section of the same page don't reload it, so close the menu for them.
+  const menu = document.getElementById('menu')
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.hidePopover()
+  })
+</script>
+
+<style>
+  header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 36px;
+  }
+  .logo { flex: none; }
+
+  .wide { display: flex; align-items: center; gap: clamp(20px, 2.5vw, 36px); }
+  .wide > a, .menu > a {
+    color: var(--mist);
+    font-size: var(--interface);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--quick);
+  }
+  .wide > a { padding-block: 10px; }
+  .wide > a:hover, .menu > a:hover { color: var(--lime); }
+
+  .toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1.5px solid var(--control);
+    border-radius: 22px;
+    background: none;
+    color: var(--mist);
+    font: 600 var(--interface)/1 var(--font-text);
+    cursor: pointer;
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 42px var(--page-margin);
+    border: 0;
+    background: var(--night);
+    overflow-y: auto;
+  }
+  .menu:popover-open { display: flex; flex-direction: column; align-items: stretch; }
+  .menu .toggle { display: inline-flex; align-self: flex-end; margin-bottom: 24px; }
+  .menu > a {
+    padding: 18px 0;
+    border-top: 1px solid var(--hairline);
+    font: 700 var(--title)/1.2 var(--font-display);
+  }
+  .call { display: grid; margin-top: 24px; }
+
+  @media (max-width: 1019px) {
+    .wide { display: none; }
+    .toggle { display: inline-flex; }
+    header { padding-block: 24px; }
+  }
+</style>

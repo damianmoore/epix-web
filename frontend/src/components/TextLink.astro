@@ -1,0 +1,24 @@
+---
+interface Props {
+  href: string
+  /** Lime when the link stands alone, Mist beside a button. */
+  tone?: 'lime' | 'mist'
+}
+
+const { href, tone = 'lime' } = Astro.props
+---
+
+<a class:list={['link', tone]} href={href}><slot /></a>
+
+<style>
+  .link {
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    transition: color var(--quick);
+  }
+  .lime { color: var(--lime); }
+  .mist { color: var(--mist); font-weight: 500; }
+  .link:hover { color: var(--lime-light); }
+</style>

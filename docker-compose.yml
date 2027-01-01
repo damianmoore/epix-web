@@ -22,16 +22,17 @@ services:
      - "3001:3001"
     volumes:
       - ./epixweb:/srv/epixweb
-      - ./frontend/package.json:/srv/frontend/package.json
-      - ./frontend/components:/srv/frontend/components
-      - ./frontend/helpers:/srv/frontend/helpers
-      - ./frontend/pages:/srv/frontend/pages
-      - ./frontend/utils:/srv/frontend/utils
+      - ./frontend/astro.config.mjs:/srv/frontend/astro.config.mjs
+      - ./frontend/public:/srv/frontend/public
+      - ./frontend/src:/srv/frontend/src
       - ./volumes/uploads:/srv/epixweb/var/uploads
       - ./static:/srv/static
       - ./system:/srv/system
       - ./templates:/srv/templates
       - ./manage.py:/srv/manage.py
+    tmpfs:
+      # Hides the production build, so nginx passes every request to the dev server
+      - /srv/frontend/dist
     environment:
       ENV: loc
       DB_HOST: postgres

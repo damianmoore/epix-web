@@ -1,27 +1,26 @@
 {
-  "name": "frontend",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "epix-web-frontend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "dev": "next dev -p $PORT",
-    "build": "next build",
-    "start": "next start -p $PORT"
+    "dev": "astro dev --host 0.0.0.0 --port ${PORT:-3000}",
+    "build": "astro check && astro build",
+    "start": "node ./dist/server/entry.mjs",
+    "check": "astro check"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "framer-motion": "^15.1.0",
+    "@astrojs/node": "^11.2.3",
+    "@lucide/astro": "^1.98.0",
+    "astro": "^7.5.8",
     "marked": "^18.4.5",
-    "marked-gfm-heading-id": "^4.1.5",
-    "masonry-layout": "^4.2.2",
-    "moment": "^2.31.0",
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-photo-album": "^3.6.2",
-    "yet-another-react-lightbox": "^3.33.3"
+    "marked-gfm-heading-id": "^4.1.5"
   },
-  "private": true
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
 }

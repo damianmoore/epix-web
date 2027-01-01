@@ -1,0 +1,54 @@
+---
+import logo from '../assets/logo.svg'
+import { footerNav, site } from '../data/site'
+---
+
+<footer>
+  <div class="wrap inner">
+    <div class="about">
+      <a class="logo" href="/"><img src={logo.src} width="125" height="56" alt={site.name} loading="lazy" /></a>
+      <p>{site.legal}</p>
+    </div>
+    <nav aria-label="Footer">
+      {footerNav.map(({ title, links }) => (
+        <div>
+          <h2>{title}</h2>
+          <ul class="links">
+            {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--pitch); }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 48px 80px;
+    padding-block: 64px;
+  }
+  .about { max-width: 420px; }
+  .logo { display: inline-block; }
+  p { margin-top: 20px; color: var(--haze); font-size: var(--small); line-height: 1.6; }
+  nav { display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 5.5vw, 80px); }
+  h2 {
+    color: var(--haze);
+    font: 400 var(--small)/1.4 var(--font-text);
+    letter-spacing: 0;
+  }
+  .links { margin-top: 6px; }
+  .links a {
+    display: block;
+    padding-block: 6px;
+    color: var(--mist);
+    font-size: var(--interface);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--quick);
+  }
+  .links a:hover { color: var(--lime); }
+</style>

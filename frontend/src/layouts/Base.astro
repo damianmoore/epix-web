@@ -1,0 +1,69 @@
+---
+import '../styles/global.css'
+import { Font } from 'astro:assets'
+import Analytics from '../components/Analytics.astro'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import { site } from '../data/site'
+
+interface Props {
+  title?: string
+  description?: string
+  /** The homepage draws the header inside its hero. */
+  header?: boolean
+  noindex?: boolean
+}
+
+const { title, description = site.description, header = true, noindex = false } = Astro.props
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: we take over and run your app`
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?(\.html)?\/?$/, '') || '/', Astro.site)
+const image = new URL('/og.jpg', Astro.site)
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#161b21" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-text" preload />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/static/img/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {header && <Header />}
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    z-index: 10;
+    top: 12px;
+    left: 12px;
+    padding: 12px 20px;
+    border-radius: 22px;
+    background: var(--mist);
+    color: var(--night);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+  main:focus { outline: none; }
+</style>

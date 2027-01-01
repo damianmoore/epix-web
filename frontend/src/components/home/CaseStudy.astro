@@ -1,0 +1,76 @@
+---
+import { hoop } from '../../data/home'
+
+const { before, after } = hoop.bill
+const dollars = (amount: number) => `$${amount}`
+---
+
+<section aria-labelledby="hoop-title">
+  <div class="wrap">
+    <div class="story">
+      <p class="kicker">Case study</p>
+      <h2 id="hoop-title">{hoop.title}</h2>
+      <p class="text">{hoop.text}</p>
+      {hoop.quote && (
+        <figure class="quote">
+          <blockquote>{hoop.quote.text}</blockquote>
+          <figcaption>{hoop.quote.source}</figcaption>
+        </figure>
+      )}
+    </div>
+
+    <div class="evidence">
+      <figure class="chart">
+        <figcaption>Hoop’s AWS bill, per month</figcaption>
+        <dl>
+          <div class="bar before">
+            <dt>Before</dt>
+            <dd><span>{dollars(before)}</span><i style="--size: 1"></i></dd>
+          </div>
+          <div class="bar after">
+            <dt>After, projected, same product</dt>
+            <dd><span>{dollars(after)}</span><i style={`--size: ${after / before}`}></i></dd>
+          </div>
+        </dl>
+      </figure>
+      <dl class="facts">
+        {hoop.facts.map(({ figure, label }) => <div><dt>{label}</dt><dd>{figure}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding-block: var(--section-gap); background: var(--dusk); }
+  .wrap { display: grid; grid-template-columns: 560fr 624fr; gap: 64px var(--column-gap); }
+
+  .kicker { margin-bottom: 28px; color: var(--haze); font-size: var(--caption); }
+  .text { margin-top: 32px; font-size: var(--body-large); line-height: 1.55; }
+  .quote { margin-top: 32px; padding-left: 24px; border-left: 3px solid var(--lime); }
+  blockquote { color: var(--mist); font: 500 var(--title)/1.35 var(--font-display); }
+  .quote figcaption { margin-top: 12px; color: var(--haze); font-size: var(--caption); }
+
+  .chart { padding: clamp(24px, 2.8vw, 40px); border-radius: var(--radius-card); background: var(--night); }
+  .chart figcaption { color: var(--haze); font-size: var(--caption); }
+  .chart dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 20px; }
+  .bar { display: flex; flex-direction: column-reverse; gap: 12px; }
+  .bar dt { min-height: 2.9em; color: var(--haze); font-size: var(--caption); line-height: 1.45; }
+  .bar dd { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  .bar span { color: var(--fog); font: 800 clamp(2.5rem, 3.9vw, 3.5rem)/1 var(--font-display); }
+  .bar i { display: block; height: calc(240px * var(--size)); border-radius: min(12px, calc(120px * var(--size))); background: var(--control); }
+  .after span { color: var(--lime); }
+  .after i { background: var(--lime); }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 40px; margin-top: 40px; }
+  .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
+  .facts dt { color: var(--haze); font-size: var(--caption); line-height: 1.45; }
+  .facts dd { color: var(--mist); font: 800 2.5rem/1.2 var(--font-display); white-space: nowrap; }
+
+  @media (max-width: 960px) {
+    .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .chart dl { gap: 16px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+</style>

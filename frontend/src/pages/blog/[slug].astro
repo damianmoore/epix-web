@@ -1,0 +1,13 @@
+---
+import PostPage from '../../components/PostPage.astro'
+import { getPost } from '../../lib/api'
+
+export const prerender = false
+
+const post = await getPost('blog', Astro.params.slug ?? '')
+// An empty 404 makes Astro show 404.astro.
+if (!post) return new Response(null, { status: 404 })
+Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=600')
+---
+
+<PostPage post={post} />

@@ -1,4 +1,4 @@
-# Build the Next.js app
+# Build the Astro site
 FROM node:24-trixie-slim AS frontend
 
 WORKDIR /srv/frontend
@@ -6,7 +6,7 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 
 COPY frontend ./
-RUN npm run build
+RUN npm run build && npm prune --omit=dev
 
 
 FROM python:3.13-slim-trixie
@@ -30,7 +30,7 @@ RUN apt-get update && \
                /tmp/* \
                /var/tmp/*
 
-# Node is needed at runtime for the Next.js server
+# Node is needed at runtime for the Astro server
 COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
 COPY --from=frontend /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \

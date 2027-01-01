@@ -1,0 +1,45 @@
+---
+interface Props {
+  href: string
+  /** `on-lime` is for lime panels. `outline` is for navigation and second choices. */
+  variant?: 'primary' | 'on-lime' | 'outline'
+}
+
+const { href, variant = 'primary' } = Astro.props
+---
+
+<a class:list={['button', variant]} href={href}><slot /></a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 28px;
+    background: var(--lime);
+    color: var(--night);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--quick), color var(--quick);
+  }
+  .button:hover { background: var(--lime-light); }
+
+  .on-lime { background: var(--night); color: var(--lime); }
+  .on-lime:hover { background: var(--slate); color: var(--lime-light); }
+  .on-lime:focus-visible { outline-color: var(--night); }
+
+  .outline {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1.5px solid var(--lime);
+    background: none;
+    color: var(--lime);
+    font-size: var(--interface);
+    font-weight: 600;
+  }
+  .outline:hover { background: var(--lime); color: var(--night); }
+</style>

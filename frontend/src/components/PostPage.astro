@@ -1,0 +1,30 @@
+---
+import Document from '../layouts/Document.astro'
+import type { Post } from '../lib/api'
+import { fuzzyDate, longDate } from '../lib/date'
+import { parsePost } from '../lib/markdown'
+import Gallery from './Gallery.astro'
+
+interface Props {
+  post: Post
+}
+
+const { post } = Astro.props
+const blocks = parsePost(post.content)
+const firstHtml = blocks.find((block) => block.type === 'html')?.html ?? ''
+const firstParagraph = firstHtml.match(/<p>(.*?)<\/p>/s)?.[1]?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+// Already escaped by the Markdown parser, and Astro escapes it again.
+const description = firstParagraph
+  ?.replace(/&quot;/g, '"').replace(/&#39;/g, '’').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .slice(0, 200)
+---
+
+<Document title={post.name} description={description || undefined}>
+  <h1>{post.name}</h1>
+  <p class="date"><time datetime={post.created}>{longDate(post.created)}</time> ({fuzzyDate(post.created)})</p>
+  {blocks.map((block) => (block.type === 'gallery' ? <Gallery images={block.images} /> : <div set:html={block.html} />))}
+</Document>
+
+<style>
+  .date { margin-bottom: 48px; color: var(--haze); font-size: var(--caption); }
+</style>

@@ -5,7 +5,8 @@ node_modules
 volumes
 static_collected
 .vscode
-frontend/.next
+frontend/.astro
+frontend/dist
 .playwright-mcp/
 
 
@@ -27,6 +28,7 @@ sdist
 develop-eggs
 .installed.cfg
 lib
+!frontend/src/lib
 lib64
 __pycache__
 
