@@ -11,11 +11,41 @@ const { posts } = Astro.props
 ---
 
 <post-grid>
-  <ul class="grid">{posts.map((post) => <PostCard post={post} />)}</ul>
+  <ul class="grid">{posts.map((post, i) => <PostCard post={post} eager={i < 8} />)}</ul>
 </post-grid>
 
 <script>
+  import { motionAllowed } from '../lib/spheres/motion'
+
   const GAP = 30
+  const STAGGER = 80
+  /** The longest the cards wait for fonts and images before they come in anyway. */
+  const PATIENCE = 800
+
+  const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
+
+  /** Slides the cards on screen up from below it, each a little after the last. */
+  async function enter(grid: HTMLElement, cards: HTMLElement[], pack: () => void) {
+    const onScreen = () => cards.filter((card) => card.getBoundingClientRect().top < innerHeight)
+    const images = onScreen().flatMap((card) => [...card.querySelectorAll('img')])
+    // Anything that arrived during the slide would make it stutter.
+    await Promise.race([
+      Promise.allSettled([document.fonts.ready, ...images.map((image) => image.decode())]),
+      wait(PATIENCE),
+    ])
+    pack()
+    const entering = onScreen()
+    grid.classList.add('entering', 'ready')
+    const slides = entering.map((card, i) =>
+      card.animate(
+        { transform: [`translateY(${innerHeight}px)`, 'none'] },
+        // Close to a spring that settles without a bounce.
+        { duration: 900, delay: i * STAGGER, easing: 'cubic-bezier(.2, .6, .25, 1)', fill: 'backwards' },
+      ),
+    )
+    await Promise.allSettled(slides.map((slide) => slide.finished))
+    grid.classList.remove('entering')
+  }
 
   class PostGrid extends HTMLElement {
     connectedCallback() {
@@ -33,6 +63,12 @@ const { posts } = Astro.props
       pack()
       new ResizeObserver(pack).observe(grid)
       void document.fonts.ready.then(pack)
+
+      const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+      // The cards are only hidden when the styles below expect an entrance. Going back skips it.
+      const hidden = getComputedStyle(grid).visibility === 'hidden'
+      if (hidden && motionAllowed() && visit?.type !== 'back_forward') void enter(grid, cards, pack)
+      else grid.classList.add('ready')
     }
   }
 
@@ -47,4 +83,12 @@ const { posts } = Astro.props
     gap: 30px;
   }
   .packed { grid-auto-rows: 1px; row-gap: 0; }
+  /* Keeps the cards off the footer, and the page from growing, while they slide in. */
+  .entering { overflow: clip; }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* Hidden until the script brings the cards in, or for 3 seconds if it never runs. */
+    .grid:not(.ready) { visibility: hidden; animation: appear 0s 3s forwards; }
+  }
+  @keyframes appear { to { visibility: visible; } }
 </style>

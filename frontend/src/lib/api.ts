@@ -31,4 +31,8 @@ async function get<T>(path: string): Promise<T | null> {
 
 export const getPosts = async () => (await get<PostSummary[]>('posts')) ?? []
 
-export const getPost = (type: 'blog' | 'project', slug: string) => get<Post>(`${type}/${encodeURIComponent(slug)}`)
+export async function getPost(type: 'blog' | 'project', slug: string): Promise<Post | null> {
+  const post = await get<Post>(`${type}/${encodeURIComponent(slug)}`)
+  // The API calls every post a blog post here, even projects.
+  return post && { ...post, type }
+}

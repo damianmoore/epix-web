@@ -12,7 +12,12 @@ export interface GalleryImage {
 export type Block = { type: 'html'; html: string } | { type: 'gallery'; images: GalleryImage[] }
 
 // Heading ids keep links to sections of old posts working.
-const marked = new Marked(gfmHeadingId())
+const marked = new Marked(gfmHeadingId(), {
+  walkTokens(token) {
+    // Words only: code and HTML are other kinds of token.
+    if (token.type === 'text') token.text = curlyQuotes(token.text)
+  },
+})
 const GALLERY = /(\[!gallery-images .+?\]\])/
 
 /** Posts are typed with straight quotes. The style guide wants curly ones. */

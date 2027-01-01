@@ -3,15 +3,17 @@ import type { PostSummary } from '../lib/api'
 
 interface Props {
   post: PostSummary
+  /** Loads the picture straight away, for cards likely to be on screen at first. */
+  eager?: boolean
 }
 
-const { post } = Astro.props
+const { post, eager = false } = Astro.props
 // Photo albums don't have a page of their own.
 const href = post.type === 'photos' ? undefined : `/${post.type}/${post.slug}`
 ---
 
 <li class="card">
-  {post.coverImage && <img src={post.coverImage} width="250" height="164" alt="" loading="lazy" />}
+  {post.coverImage && <img src={post.coverImage} width="250" height="164" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
   <div class="body">
     <h2>{href ? <a href={href}>{post.name}</a> : post.name}</h2>
     {post.summary && <p>{post.summary}</p>}

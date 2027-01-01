@@ -49,10 +49,12 @@ export const closing: SceneFactory = () => {
         const shoulder = stage.y + radius - Math.sqrt(Math.max(0, radius * radius - offset * offset))
         const homeY = narrow ? shoulder - finalRadius - 14 : stage.y + (home?.y ?? 0) * scale
         const finalY = home ? homeY + bob : horizonTop
+        const r = lerp(trailRadius * ballScale, finalRadius, gather)
         return {
           x: lerp(x, finalX, gather),
           y: lerp(y, finalY, gather),
-          r: lerp(trailRadius * ballScale, finalRadius, gather),
+          // The last of a shrinking bead would show as a speck on the horizon.
+          r: home || r > 3 ? r : 0,
         }
       })
       return [core, ...beads]

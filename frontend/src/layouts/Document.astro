@@ -28,9 +28,9 @@ const { title, description, image, published } = Astro.props
   .prose li { margin-bottom: 8px; }
   .prose li::marker { color: var(--lime); }
   .prose strong { color: var(--mist); }
-  .prose a { color: var(--lime); text-underline-offset: 4px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+  .prose a { color: var(--lime); text-underline-offset: 5px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
   .prose a:hover { color: var(--lime-light); }
-  .prose img { height: auto; border-radius: 8px; }
+  .prose img { height: auto; border-radius: var(--radius-block); }
   .prose blockquote { margin-bottom: 18px; padding-left: 24px; border-left: 3px solid var(--lime); }
   .prose pre { overflow-x: auto; padding: 20px 24px; border-radius: var(--radius-block); background: var(--pitch); font-size: var(--caption); }
   .prose code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .9em; }

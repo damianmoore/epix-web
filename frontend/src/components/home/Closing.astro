@@ -25,10 +25,14 @@ import TextLink from '../TextLink.astro'
 <style>
   section { position: relative; background: var(--pitch); overflow: clip; }
   .copy { position: relative; z-index: 1; padding-top: clamp(6rem, 10.4vw, 9.4rem); text-align: center; }
-  h2 { max-width: 1000px; margin-inline: auto; font-size: clamp(3.25rem, 1.9rem + 5.4vw, 7rem); }
+  h2 { max-width: 1000px; margin-inline: auto; font-size: var(--display-xl); letter-spacing: -.01em; }
   p { max-width: 620px; margin: 32px auto 0; font-size: var(--lead); line-height: 1.45; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 28px; margin-top: 32px; }
   .stage { height: clamp(240px, 25.7vw, 560px); margin-top: 48px; }
+  /* Below this the floating spheres come in level with the email address. */
+  @media (max-width: 1199px) {
+    .stage { margin-top: 136px; }
+  }
   @media (max-width: 1008px) {
     .stage { margin-top: 104px; }
   }

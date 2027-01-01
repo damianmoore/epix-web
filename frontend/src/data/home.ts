@@ -26,7 +26,7 @@ export const takeOver = {
     'A plain monthly report',
   ],
   price: '£1,500',
-  terms: 'a month, 30 days’ notice',
+  terms: 'a month including VAT, 30 days’ notice',
 }
 
 interface Project {
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     id: 'cut-your-aws-bill',
     title: 'Cut your AWS bill',
     text: 'A fixed-price project. We read the bill, rebuild what’s oversized and hand back the same system for less. Hoop’s is projected to fall by about 90%.',
-    price: 'Fixed price, from £3,000',
+    price: 'From £3,000 including VAT',
     note: 'For bills from around £1,000 a month',
     action: 'Ask about your AWS bill',
   },
@@ -102,17 +102,17 @@ export const hoop = {
 
 export const stations = [
   { title: 'Ticket', text: 'You ask, in plain English' },
-  { title: 'Plan', text: 'An agent plans it; real decisions come to us' },
-  { title: 'Build', text: 'Builder agents write the change' },
-  { title: 'Review', text: 'An independent reviewer reads every line' },
-  { title: 'QA', text: 'Tested in a real browser' },
+  { title: 'Plan', text: 'An AI agent plans it. Real decisions come to us' },
+  { title: 'Build', text: 'AI agents write the change' },
+  { title: 'Review', text: 'A separate AI agent reads every line' },
+  { title: 'Test', text: 'Tried out in a real browser' },
   { title: 'Gate', text: 'The full test suite has to pass' },
-  { title: 'Release', text: 'Shipped, then checked in production' },
+  { title: 'Release', text: 'It goes live and is checked again' },
 ]
 
 /** Newest first. */
 export const work = [
-  { client: 'IFS', text: 'An AI-first integration product, and the agent pipeline that built it', years: '2026' },
+  { client: 'IFS', text: 'An AI-first integration product, and the AI agent pipeline that built it', years: '2026' },
   { client: 'UK Government', text: 'Internal AI tools, search over documents and coding assistants', years: '2025 to 2026' },
   { client: 'Genomics England', text: 'Case tracking for the newborn Generation Study', years: '2024 to 2025' },
   { client: 'ihateironing', text: 'Took over the whole technical operation of a booking platform', years: '2020 to 2021' },

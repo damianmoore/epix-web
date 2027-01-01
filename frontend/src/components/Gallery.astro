@@ -3,22 +3,35 @@ import ChevronLeft from '@lucide/astro/icons/chevron-left'
 import ChevronRight from '@lucide/astro/icons/chevron-right'
 import X from '@lucide/astro/icons/x'
 import type { GalleryImage } from '../lib/markdown'
+import { rows } from '../lib/rows'
 
-/** Rows of photos. Each opens in a viewer, or as a plain image without JavaScript. */
+/** Full rows of photos, arranged once for wide screens and once for phones. Each opens in a viewer, or as a plain image without JavaScript. */
 interface Props {
   images: GalleryImage[]
 }
 
 const { images } = Astro.props
+const ratios = images.map(({ width, height }) => width / height)
+const wide = rows(ratios, 4.4)
+const narrow = rows(ratios, 2.2)
+const photos = images.map((image, i) => {
+  const w = wide.places[i] ?? { share: 1, count: 1 }
+  const n = narrow.places[i] ?? { share: 1, count: 1 }
+  return {
+    ...image,
+    style: `--ratio: ${image.width / image.height}; --wide: ${w.share}; --wide-count: ${w.count}; --narrow: ${n.share}; --narrow-count: ${n.count}`,
+    sizes: `(max-width: 600px) ${Math.ceil(n.share * 100)}vw, ${Math.ceil(w.share * 1280)}px`,
+  }
+})
 ---
 
 {images.length > 0 && (
   <photo-gallery>
-    <ul class="photos">
-      {images.map(({ src, srcSet, width, height }, i) => (
-        <li style={`--ratio: ${width / height}`}>
+    <ul class="photos" style={`--tallest: ${wide.tallest}`}>
+      {photos.map(({ src, srcSet, width, height, style, sizes }, i) => (
+        <li style={style}>
           <a href={src} aria-label={`Open photo ${i + 1} of ${images.length}`}>
-            <img src={src} srcset={srcSet?.join(', ')} sizes="(max-width: 600px) 50vw, 300px" {width} {height} alt="" loading="lazy" />
+            <img src={src} srcset={srcSet?.join(', ')} sizes={sizes} {width} {height} alt="" loading="lazy" />
           </a>
         </li>
       ))}
@@ -26,9 +39,11 @@ const { images } = Astro.props
     <dialog aria-label="Photo viewer">
       <img alt="" />
       <p aria-live="polite"></p>
-      <button type="button" data-action="previous" aria-label="Previous photo"><ChevronLeft aria-hidden="true" /></button>
-      <button type="button" data-action="next" aria-label="Next photo"><ChevronRight aria-hidden="true" /></button>
-      <button type="button" data-action="close" aria-label="Close"><X aria-hidden="true" /></button>
+      {images.length > 1 && (
+        <button type="button" data-action="previous" aria-label="Previous photo"><ChevronLeft size={22} aria-hidden="true" /></button>
+        <button type="button" data-action="next" aria-label="Next photo"><ChevronRight size={22} aria-hidden="true" /></button>
+      )}
+      <button type="button" data-action="close" aria-label="Close"><X size={22} aria-hidden="true" /></button>
     </dialog>
   </photo-gallery>
 )}
@@ -51,7 +66,7 @@ const { images } = Astro.props
         image.sizes = '100vw'
         image.srcset = thumbnail.srcset
         image.src = thumbnail.src
-        counter.textContent = `Photo ${current + 1} of ${links.length}`
+        counter.textContent = `${current + 1} of ${links.length}`
       }
 
       links.forEach((link, i) => link.addEventListener('click', (event) => {
@@ -70,6 +85,20 @@ const { images } = Astro.props
         if (event.key === 'ArrowLeft') show(current - 1)
         if (event.key === 'ArrowRight') show(current + 1)
       })
+      // Swipe sideways for the next photo. Two fingers are left alone, for zooming in.
+      let start: { x: number; y: number } | undefined
+      dialog.addEventListener('touchstart', ({ touches }) => {
+        const touch = touches.length === 1 ? touches[0] : undefined
+        start = touch && { x: touch.clientX, y: touch.clientY }
+      }, { passive: true })
+      dialog.addEventListener('touchend', ({ changedTouches }) => {
+        const touch = changedTouches[0]
+        if (!start || !touch) return
+        const x = touch.clientX - start.x
+        const y = touch.clientY - start.y
+        start = undefined
+        if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) show(current + (x < 0 ? 1 : -1))
+      }, { passive: true })
       dialog.addEventListener('close', () => links[current]?.focus())
     }
   }
@@ -78,39 +107,70 @@ const { images } = Astro.props
 </script>
 
 <style>
-  photo-gallery { display: block; max-width: 1000px; margin-block: 24px; }
-  photo-gallery .photos.photos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
-  /* Each photo grows in proportion to its shape, so the rows come out even. */
-  li { flex: var(--ratio) 1 calc(var(--ratio) * 150px); max-width: calc(var(--ratio) * 260px); margin: 0; }
-  a { display: block; }
-  li img { width: 100%; height: auto; aspect-ratio: var(--ratio); }
+  photo-gallery { display: block; margin-block: 32px 40px; }
+  photo-gallery .photos.photos {
+    --gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    /* Keeps one or two photos on their own from filling the screen. */
+    max-width: calc(var(--tallest) * 440px);
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    --share: var(--wide);
+    --count: var(--wide-count);
+    /* A hair under its share, so rounding never pushes the last photo onto the next row. */
+    width: calc((100% - (var(--count) - 1) * var(--gap)) * var(--share) - .05px);
+    margin: 0;
+  }
+  a { display: block; border-radius: var(--radius-block); cursor: zoom-in; }
+  li img { width: 100%; height: auto; aspect-ratio: var(--ratio); border-radius: inherit; object-fit: cover; transition: filter var(--quick); }
+  a:hover img { filter: brightness(1.12); }
+  @media (max-width: 600px) {
+    li { --share: var(--narrow); --count: var(--narrow-count); }
+  }
 
   dialog {
-    width: 100vw;
+    width: 100%;
     max-width: none;
     height: 100dvh;
     max-height: none;
-    padding: 0;
+    /* Room for the buttons, so they never sit on the photo. */
+    padding: 24px 92px;
     border: 0;
-    background: rgb(18 22 27 / .96);
+    background: var(--pitch);
+    overflow: hidden;
   }
-  dialog[open] { display: grid; place-items: center; }
-  dialog img { max-width: 100vw; max-height: 100dvh; border-radius: 0; object-fit: contain; pointer-events: none; }
-  dialog p { position: absolute; top: 20px; left: 24px; margin: 0; padding: 6px 12px; border-radius: 16px; background: var(--pitch); color: var(--mist); font-size: var(--caption); }
+  :global(html:has(photo-gallery dialog[open])) { overflow: hidden; scrollbar-gutter: stable; }
+  dialog[open] { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+  dialog img { max-width: 100%; max-height: 100%; border-radius: 0; object-fit: contain; pointer-events: none; }
+  dialog p { position: absolute; bottom: 24px; left: 24px; max-width: 56px; margin: 0; color: var(--haze); font-size: var(--caption); line-height: 1.45; }
   button {
     position: absolute;
     display: grid;
     place-items: center;
     width: 52px;
     height: 52px;
+    padding: 0;
     border: 1.5px solid var(--control);
     border-radius: 50%;
     background: var(--pitch);
     color: var(--mist);
     cursor: pointer;
+    transition: border-color var(--quick), color var(--quick), transform var(--quick);
   }
   button:hover { border-color: var(--lime); color: var(--lime); }
-  [data-action='previous'] { left: 16px; top: calc(50% - 26px); }
-  [data-action='next'] { right: 16px; top: calc(50% - 26px); }
-  [data-action='close'] { right: 16px; top: 16px; }
+  button:active { transform: scale(.96); }
+  [data-action='previous'] { left: 20px; top: calc(50% - 26px); }
+  [data-action='next'] { right: 20px; top: calc(50% - 26px); }
+  [data-action='close'] { right: 20px; top: 20px; }
+  @media (max-width: 760px) {
+    /* The photo takes the full width, with the controls above and below it. */
+    dialog { padding: 88px 0; }
+    dialog p { bottom: 34px; left: 0; width: 100%; max-width: none; text-align: center; pointer-events: none; }
+    [data-action='previous'], [data-action='next'] { top: auto; bottom: 18px; }
+    [data-action='close'] { top: 18px; }
+  }
 </style>

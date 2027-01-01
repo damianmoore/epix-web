@@ -18,59 +18,60 @@ import Document from '../layouts/Document.astro'
   <SocialLinks />
 
   <h2>Key skills</h2>
-  <dl class="skills">
+  <dl class="rows">
     {skills.map(({ area, text }) => <div><dt>{area}</dt><dd>{text}</dd></div>)}
   </dl>
 
   <h2>Experience</h2>
-  {jobs.map(({ company, role, dates, text }) => (
-    <section class="job">
-      <h3>{company}</h3>
-      <p class="meta"><span>{role}</span><span>{dates}</span></p>
-      <p>{text}</p>
-    </section>
-  ))}
+  <div class="rows">
+    {jobs.map(({ company, role, dates, text }) => (
+      <section>
+        <div>
+          <h3>{company}</h3>
+          <p class="meta">{role}</p>
+          <p class="meta">{dates}</p>
+        </div>
+        <p>{text}</p>
+      </section>
+    ))}
+  </div>
 
   <h2>Earlier career</h2>
-  <dl class="skills">
+  <dl class="rows">
     {earlierJobs.map(({ company, dates, text }) => <div><dt>{company}<span>{dates}</span></dt><dd>{text}</dd></div>)}
+  </dl>
+
+  <h2>Education</h2>
+  <dl class="rows">
+    {education.map(({ place, dates, text }) => <div><dt>{place}<span>{dates}</span></dt><dd>{text}</dd></div>)}
   </dl>
 
   <h2>Interests</h2>
   <p>{interests}</p>
-
-  <h2>Education</h2>
-  <dl class="skills">
-    {education.map(({ place, dates, text }) => <div><dt>{place}<span>{dates}</span></dt><dd>{text}</dd></div>)}
-  </dl>
 </Document>
 
 <style>
   .lead { color: var(--mist); font-size: var(--lead); line-height: 1.45; }
+  .lead ~ p { max-width: 620px; }
 
-  .skills div {
+  /* A narrow column of names and dates, then text in lines of about 75 characters. */
+  .rows { max-width: 1000px; }
+  .rows > * {
     display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 4px 32px;
-    padding-block: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+    gap: 8px 40px;
+    padding-block: 20px;
     border-top: 1px solid var(--hairline);
   }
+  .rows > section { padding-block: 32px; }
+  .rows p { margin: 0; }
   dt { color: var(--mist); font-weight: 600; }
-  dt span { display: block; color: var(--haze); font-size: var(--caption); font-weight: 400; }
+  dt span { display: block; }
+  dt span, .rows .meta { color: var(--haze); font-size: var(--caption); font-weight: 400; line-height: 1.45; }
+  .rows h3 { margin: 0 0 6px; line-height: 1.2; }
 
-  .job { padding-block: 28px 10px; border-top: 1px solid var(--hairline); }
-  .job h3 { margin: 0; }
-  .job .meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 24px;
-    margin: 4px 0 12px;
-    color: var(--haze);
-    font-size: var(--caption);
-  }
-
-  @media (max-width: 600px) {
-    .skills div { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .rows > * { grid-template-columns: minmax(0, 1fr); }
+    .rows > section { row-gap: 12px; }
   }
 </style>

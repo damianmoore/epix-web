@@ -24,9 +24,10 @@ const { href, variant = 'primary' } = Astro.props
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--quick), color var(--quick);
+    transition: background-color var(--quick), color var(--quick), transform var(--quick);
   }
   .button:hover { background: var(--lime-light); }
+  .button:active { transform: scale(.98); }
 
   .on-lime { background: var(--night); color: var(--lime); }
   .on-lime:hover { background: var(--slate); color: var(--lime-light); }

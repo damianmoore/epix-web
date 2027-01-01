@@ -1,8 +1,8 @@
 ---
 import Document from '../layouts/Document.astro'
-import type { Post } from '../lib/api'
-import { fuzzyDate, longDate } from '../lib/date'
-import { describePost, parsePost } from '../lib/markdown'
+import { getPosts, type Post } from '../lib/api'
+import { longDate } from '../lib/date'
+import { curlyQuotes, describePost, parsePost } from '../lib/markdown'
 import Gallery from './Gallery.astro'
 
 interface Props {
@@ -10,21 +10,78 @@ interface Props {
 }
 
 const { post } = Astro.props
+const name = curlyQuotes(post.name)
 const blocks = parsePost(post.content)
 const description = describePost(post.content)
+
+// Photo albums don't have a page of their own. The post is still worth showing if the list fails.
+const posts = (await getPosts().catch(() => []))
+  .filter(({ type }) => type !== 'photos')
+  .sort((a, b) => b.created.localeCompare(a.created))
+const index = posts.findIndex(({ type, slug }) => type === post.type && slug === post.slug)
+const neighbours = index < 0 ? [] : [
+  { label: 'Newer', post: posts[index - 1] },
+  { label: 'Older', post: posts[index + 1] },
+]
 ---
 
 <Document
-  title={post.name}
+  title={name}
   description={description}
   image={`/og/${post.type}/${encodeURIComponent(post.slug)}.jpg`}
   published={post.created}
 >
-  <h1>{post.name}</h1>
-  <p class="date"><time datetime={post.created}>{longDate(post.created)}</time> ({fuzzyDate(post.created)})</p>
-  {blocks.map((block) => (block.type === 'gallery' ? <Gallery images={block.images} /> : <div set:html={block.html} />))}
+  <p class="up"><a href="/projects">Projects and notes</a></p>
+  <h1>{name}</h1>
+  <p class="date"><time datetime={post.created}>{longDate(post.created)}</time></p>
+  {blocks.map((block) => (
+    block.type === 'gallery' ? <Gallery images={block.images} /> : <div class="text" set:html={block.html} />
+  ))}
+  {neighbours.some(({ post }) => post) && (
+    <nav class="more" aria-label="More projects and notes">
+      {neighbours.map(({ label, post }) => post && (
+        <a class={label.toLowerCase()} href={`/${post.type}/${post.slug}`}>
+          <span>{label}</span> <strong>{curlyQuotes(post.name)}</strong>
+        </a>
+      ))}
+    </nav>
+  )}
 </Document>
 
 <style>
-  .date { margin-bottom: 48px; color: var(--haze); font-size: var(--caption); }
+  .up.up { margin-bottom: 14px; font-size: var(--caption); }
+  .up a { display: inline-block; padding-block: 10px; color: var(--haze); text-decoration: none; transition: color var(--quick); }
+  .up a:hover { color: var(--lime); }
+  .date.date { margin-bottom: 48px; color: var(--haze); font-size: var(--caption); }
+
+  .more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    max-width: none;
+    margin-top: var(--section-gap);
+    border-top: 1px solid var(--hairline);
+  }
+  .more a { padding-block: 28px; text-decoration: none; }
+  .more .older { grid-column: 2; text-align: right; }
+  .more span { display: block; margin-bottom: 4px; color: var(--haze); font-size: var(--caption); }
+  .more strong { color: var(--mist); font: 700 var(--title)/1.2 var(--font-display); transition: color var(--quick); }
+  .more a:hover strong { color: var(--lime); }
+  @media (max-width: 600px) {
+    .more { grid-template-columns: 1fr; }
+    .more .older { grid-column: 1; text-align: left; }
+    .more a + a { border-top: 1px solid var(--hairline); }
+  }
+</style>
+
+<style is:global>
+  /* Photos use the full width. Words keep to lines of about 75 characters. */
+  .prose > photo-gallery { max-width: none; }
+  .prose > .text { max-width: 620px; }
+  .text { font-size: clamp(var(--body), 1rem + .3vw, var(--body-large)); line-height: 1.55; }
+  .text > :first-child { margin-top: 0; }
+  .text > h2:first-child { margin-top: 56px; }
+  .text > :last-child { margin-bottom: 0; }
+  .text + .more { margin-top: clamp(4rem, 6vw, 5.5rem); }
+  .text li > ul, .text li > ol { margin: 8px 0 0; }
 </style>
