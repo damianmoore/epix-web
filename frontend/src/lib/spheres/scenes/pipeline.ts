@@ -1,5 +1,8 @@
-import { clamp, ease, follow, lerp } from '../math'
+import { clamp, ease, followSlowly, lerp } from '../math'
 import type { Ball, SceneFactory } from '../types'
+
+/** The most stations the ball may pass in a second, however fast the page scrolls. */
+const MAX_SPEED = 2.6
 
 /**
  * A single ball travels the line from station to station as the section scrolls past. The line and
@@ -19,7 +22,7 @@ export const pipeline: SceneFactory = (section) => {
         ? clamp((viewportHeight * 0.6 - top) / height)
         : clamp((viewportHeight * 0.82 - top - height / 2) / (viewportHeight * 0.5))
       const end = stations.length - 1
-      position = follow(position, progress * end, 4, delta)
+      position = followSlowly(position, progress * end, 4, MAX_SPEED, delta)
 
       const index = Math.min(end - 1, Math.floor(position))
       stations.forEach((station, i) => {

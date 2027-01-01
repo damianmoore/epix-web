@@ -19,6 +19,7 @@ uniform float uPx;      // world units per device pixel
 uniform vec4 uB[MAX];   // xyz, radius
 uniform int uN;
 uniform int uHorizon;   // the ball drawn as a horizon, or -1
+uniform float uShown;   // how much of the horizon shows once it has risen
 uniform float uK;
 uniform vec3 uLight;
 uniform vec3 uLime;
@@ -26,6 +27,7 @@ uniform vec3 uDeep;
 uniform vec3 uMoss;
 uniform vec3 uTeal;
 uniform vec3 uMist;
+uniform vec3 uPitch;
 out vec4 o;
 
 float hash(vec2 p) {
@@ -72,8 +74,10 @@ vec3 shade(vec3 n) {
   const vec3 V = vec3(0., 0., 1.);
   vec3 L = normalize(vec3(-.45, .7, .55));   // always lit from the top left
   float d = smoothstep(-.6, 1., dot(n, L));
-  vec3 c = mix(mix(uDeep, uMoss, .7), uDeep, smoothstep(0., .28, d));
-  c = mix(c, uLime, smoothstep(.16, .5, d));
+  // The shadow: lifted toward lime so it stays light, with a long, soft fade into the lit side.
+  vec3 c = mix(mix(uDeep, uMoss, .7), uDeep, smoothstep(-.11, .17, d));
+  c = mix(c, mix(uDeep, uLime, .35), .45);
+  c = mix(c, uLime, smoothstep(.05, .61, d));
   c = mix(c, uLight, smoothstep(.6, 1., d) * .75);
 
   // Reflections at the rim: teal from the lower right, lime light from above.
@@ -85,16 +89,22 @@ vec3 shade(vec3 n) {
   return mix(c, uMist, smoothstep(.955, .975, h) * .9);
 }
 
-// The closing section's ball is so big that it reads as a horizon, not as a glossy ball. It gets the
-// style guide's gradient instead: dark at the rim, brighter toward the middle.
-vec3 horizon(vec3 n) {
-  float q = sqrt(max(1. - n.z * n.z, 0.));
-  vec3 c = mix(uLight, uLime, smoothstep(.3, .62, q));
-  // The two fades overlap, so there is no flat band of either colour between them.
-  c = mix(c, uDeep, smoothstep(.62, .95, q));
-  c = mix(c, uMoss, smoothstep(.76, 1., q));
-  float rim = smoothstep(.95, 1., q);
-  return mix(c, mix(uTeal, uLight, smoothstep(.35, -.6, n.x)), rim * rim * rim * .7);
+// The closing section's ball is so big that it reads as a planet, not as a glossy ball. It is dark,
+// lit only along its edge, and fades into the footer's colour below.
+vec3 horizon(vec2 uv) {
+  vec4 ball = uB[uHorizon];
+  // 0 at the edge, 1 where the middle of the ball meets the footer.
+  float depth = max(ball.w - length(uv - ball.xy), 0.) / uShown;
+  // Lime on the left, where the light comes from, and teal on the right.
+  vec3 light = mix(uLime, uTeal, smoothstep(-.7, 1., uv.x * uRes.y / uRes.x));
+  // Long fades with no visible end, all the way down to the footer.
+  vec3 c = mix(uPitch, uMoss, exp(-depth * 2.2));
+  c = mix(c, mix(uDeep, light, .5), exp(-depth / .16) * .6);
+  c = mix(c, mix(light, uLight, .6), exp(-depth / .015) * .9);
+  float above = clamp((uv.y + 1.) / uShown / .6, 0., 1.);
+  c = mix(uPitch, c, above * (2. - above));
+  // A little grain stops the dark fade from banding.
+  return c + (hash(gl_FragCoord.xy) - .5) / 128. * above;
 }
 
 void main() {
@@ -114,14 +124,13 @@ void main() {
   for (int i = 0; i < 56; i++) {
     float d = map(ro - vec3(0., 0., t));
     if (d < md) { md = d; mt = t; }
-    if (d < uPx * .25 || t > 14.) break;
+    if (d < uPx * .25 || t > 24.) break;
     t += d;
   }
   float cover = 1. - smoothstep(uPx * .25, uPx * 1.5, md);
   if (cover <= 0.) { o = bg; return; }
   vec3 p = ro - vec3(0., 0., mt);
   bool huge = uHorizon >= 0 && length(p - uB[uHorizon].xyz) - uB[uHorizon].w < .01;
-  // The horizon's exact normal: sampling the surface is too coarse on a ball this big, and shows as grain.
-  vec3 c = huge ? horizon(normalize(p - uB[uHorizon].xyz)) : shade(normal(p));
+  vec3 c = huge ? horizon(uv) : shade(normal(p));
   o = mix(bg, vec4(clamp(c, 0., 1.), 1.), cover);
 }`

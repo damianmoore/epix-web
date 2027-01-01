@@ -5,8 +5,9 @@ export interface Ball {
   r: number
   /** Depth. Only needed when one ball should sit in front of another. */
   z?: number
-  /** Drawn with the closing section's gradient instead of the glossy surface. One ball per scene. */
-  horizon?: boolean
+  /** Drawn as the closing section's dark planet instead of the glossy surface: how much of it shows
+   *  once it has risen. One ball per scene. */
+  horizon?: number
 }
 
 export interface Box {

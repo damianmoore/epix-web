@@ -63,13 +63,13 @@ export const STEPS_WIDE: Arrangement = {
 /** The horizon ball first, then the five that float above it. y is measured from the horizon's top. */
 export const HORIZON: Arrangement = {
   width: 1440,
-  height: 370,
+  height: 260,
   balls: [
-    { x: 720, y: 950, r: 950 },
-    { x: 1150, y: -50, r: 86 },
-    { x: 236, y: 30, r: 60 },
-    { x: 1296, y: 106, r: 37 },
-    { x: 372, y: -90, r: 23 },
+    { x: 720, y: 2200, r: 2200 },
+    { x: 1150, y: -75, r: 86 },
+    { x: 236, y: -36, r: 60 },
+    { x: 1296, y: 14, r: 37 },
+    { x: 372, y: -120, r: 23 },
     { x: 1036, y: -140, r: 15 },
   ],
 }

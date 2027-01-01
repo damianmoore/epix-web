@@ -26,15 +26,15 @@ const id = `sphere-${balls.length}-${width}`
     <radialGradient id={id} cx=".36" cy=".28" r=".78">
       <stop offset="0" stop-color="var(--lime-light)" />
       <stop offset=".3" stop-color="var(--lime)" />
-      <stop offset=".62" stop-color="var(--lime)" />
-      <stop offset=".86" stop-color="var(--lime-deep)" />
-      <stop offset="1" stop-color="var(--moss)" />
+      <stop offset=".55" stop-color="var(--lime)" />
+      <stop offset=".9" stop-color="var(--lime-deep)" />
+      <stop offset="1" style="stop-color: color-mix(in srgb, var(--lime-deep) 75%, var(--moss))" />
     </radialGradient>
     <radialGradient id={`${id}-horizon`}>
-      <stop offset=".62" stop-color="var(--lime)" />
-      <stop offset=".8" stop-color="var(--lime-deep)" />
-      <stop offset=".97" stop-color="var(--moss)" />
-      <stop offset="1" stop-color="var(--teal-glow)" stop-opacity=".7" />
+      <stop offset=".88" stop-color="var(--pitch)" />
+      <stop offset=".975" stop-color="var(--moss)" />
+      <stop offset=".997" style="stop-color: color-mix(in srgb, var(--lime-deep) 55%, var(--moss))" />
+      <stop offset="1" stop-color="var(--lime-light)" />
     </radialGradient>
     <radialGradient id={`${id}-glow`}>
       <stop offset=".6" stop-color="var(--lime)" stop-opacity=".18" />
