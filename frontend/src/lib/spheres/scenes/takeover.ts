@@ -13,7 +13,7 @@ export const takeover: SceneFactory = (section) => {
     update({ time, delta, width, height, viewportHeight }) {
       const line = viewportHeight * 0.66
       const current = Math.max(0, steps.findLastIndex((step) => step.getBoundingClientRect().top < line))
-      steps.forEach((step, i) => step.toggleAttribute('data-current', i === current))
+      steps.forEach((step, i) => step.toggleAttribute('data-reached', i <= current))
 
       const layout = width > height ? STEPS_WIDE : STEPS_TALL
       scale = Math.min(width / layout.width, height / layout.height)

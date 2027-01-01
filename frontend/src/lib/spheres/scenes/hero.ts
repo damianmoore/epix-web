@@ -49,9 +49,12 @@ export const hero: SceneFactory = () => {
         const wave = 0.11 * (Math.sin(time * 0.7 - i * 0.7) + Math.sin(i * 0.7))
         const angle = link.angle + wave
         ball.x = follow(ball.x, ahead.x + Math.cos(angle) * link.length * scale, 4.5, delta)
+        // Where a ball is taller than the stage it hangs below it, and never rides up over the menu.
+        const highest = stage.y + ball.r
+        const lowest = Math.max(highest, stage.y + stage.height - ball.r)
         ball.y = follow(
           ball.y,
-          clamp(ahead.y + Math.sin(angle) * link.length * scale, stage.y + ball.r, stage.y + stage.height - ball.r),
+          clamp(ahead.y + Math.sin(angle) * link.length * scale, highest, lowest),
           4.5,
           delta,
         )

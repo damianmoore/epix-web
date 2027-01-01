@@ -18,6 +18,19 @@ const { title, description = site.description, header = true, noindex = false } 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: we take over and run your app`
 const canonical = new URL(Astro.url.pathname.replace(/(\/index)?(\.html)?\/?$/, '') || '/', Astro.site)
 const image = new URL('/og.jpg', Astro.site)
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  legalName: 'Epix Studios Limited',
+  url: Astro.site,
+  logo: new URL('/apple-touch-icon.png', Astro.site),
+  image,
+  description: site.description,
+  email: site.email,
+  founder: { '@type': 'Person', name: 'Damian Moore' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Ashford', addressRegion: 'Kent', addressCountry: 'GB' },
+}
 ---
 
 <!doctype html>
@@ -33,6 +46,8 @@ const image = new URL('/og.jpg', Astro.site)
     <Font cssVariable="--font-text" preload />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/static/img/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={site.name} />
@@ -41,6 +56,7 @@ const image = new URL('/og.jpg', Astro.site)
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    {Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />}
     <Analytics />
   </head>
   <body>

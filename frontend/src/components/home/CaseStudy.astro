@@ -1,8 +1,10 @@
 ---
 import { hoop } from '../../data/home'
+import Button from '../Button.astro'
+import TextLink from '../TextLink.astro'
 
 const { before, after } = hoop.bill
-const dollars = (amount: number) => `$${amount}`
+const dollars = (amount: number) => `$${amount.toLocaleString('en-GB')}`
 ---
 
 <section aria-labelledby="hoop-title">
@@ -17,11 +19,15 @@ const dollars = (amount: number) => `$${amount}`
           <figcaption>{hoop.quote.source}</figcaption>
         </figure>
       )}
+      <div class="actions">
+        <Button href="#contact">Book a call</Button>
+        <TextLink href={hoop.href} tone="mist">Visit hoop.co.uk</TextLink>
+      </div>
     </div>
 
     <div class="evidence">
       <figure class="chart">
-        <figcaption>Hoop’s AWS bill, per month</figcaption>
+        <figcaption>Hoop’s AWS bill, per month including VAT</figcaption>
         <dl>
           <div class="bar before">
             <dt>Before</dt>
@@ -50,6 +56,8 @@ const dollars = (amount: number) => `$${amount}`
   blockquote { color: var(--mist); font: 500 var(--title)/1.35 var(--font-display); }
   .quote figcaption { margin-top: 12px; color: var(--haze); font-size: var(--caption); }
 
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 36px; }
+
   .chart { padding: clamp(24px, 2.8vw, 40px); border-radius: var(--radius-card); background: var(--night); }
   .chart figcaption { color: var(--haze); font-size: var(--caption); }
   .chart dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 20px; }
@@ -71,6 +79,7 @@ const dollars = (amount: number) => `$${amount}`
   }
   @media (max-width: 520px) {
     .chart dl { gap: 16px; }
-    .facts { grid-template-columns: 1fr 1fr; }
+    .facts { gap: 16px; }
+    .facts dd { font-size: 2rem; }
   }
 </style>

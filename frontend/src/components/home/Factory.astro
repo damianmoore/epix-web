@@ -8,8 +8,8 @@ import SphereCanvas from '../SphereCanvas.astro'
 <section id="how-we-work" aria-labelledby="factory-title">
   <div class="wrap">
     <SectionHeading id="factory-title" title="A small studio with a production line">
-      A team of AI agents plans, builds, reviews and tests every change. A person decides what ships and picks up when
-      you call. That’s how a fixed fee covers more than a day rate would.
+      A team of AI agents plans, builds, reviews and tests every change. Damian Moore, who runs the
+      studio, decides what ships and picks up when you call. That’s how a fixed fee covers more than a day rate would.
     </SectionHeading>
 
     <div class="panel">
@@ -68,7 +68,7 @@ import SphereCanvas from '../SphereCanvas.astro'
   [data-state='ahead'] .dot { border-color: var(--haze); background: var(--slate); }
   h3 { font-size: 1.375rem; line-height: 1.3; transition: color 300ms ease-out; }
   [data-state='ahead'] h3 { color: var(--haze); }
-  li p { max-width: 160px; margin: 12px auto 0; color: var(--fog); font-size: var(--small); line-height: 1.45; }
+  li p { max-width: 160px; margin: 12px auto 0; color: var(--fog); font-size: var(--caption); line-height: 1.45; }
 
   /* The ball covers the dots. It never reaches the words. */
   .panel :global(sphere-canvas) { z-index: 2; }
@@ -81,6 +81,6 @@ import SphereCanvas from '../SphereCanvas.astro'
     li { display: flex; gap: 28px; padding-inline: 10px; text-align: left; }
     li div { min-height: 58px; }
     .dot { flex: none; margin: 7px 0 0; }
-    li p { max-width: none; margin: 2px 0 0; font-size: var(--caption); }
+    li p { max-width: none; margin: 2px 0 0; }
   }
 </style>

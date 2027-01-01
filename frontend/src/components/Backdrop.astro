@@ -5,8 +5,9 @@ interface Props {
 }
 
 const { variant } = Astro.props
+// Kept to the top of the hero: lower down they read as dust beside the headline.
 const motes = variant === 'hero'
-  ? [[9, 17.6, 3], [36, 13.9, 2], [48, 51.8, 2.5], [61, 13, 1.5], [75.7, 56.5, 3], [82, 12, 2], [23.6, 48, 1.5]]
+  ? [[9, 17.6, 3], [36, 13.9, 2], [61, 13, 1.5], [82, 12, 2]]
   : []
 ---
 
@@ -48,4 +49,7 @@ const motes = variant === 'hero'
       radial-gradient(56% 48% at 92% 72%, rgb(var(--teal) / .18), rgb(var(--teal) / .07) 55%, transparent);
   }
   circle { fill: var(--lime-light); opacity: .7; }
+  @media (max-width: 860px), (max-height: 700px) {
+    svg { display: none; }
+  }
 </style>

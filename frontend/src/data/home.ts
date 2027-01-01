@@ -12,7 +12,7 @@ export const inOurCare = [
   { name: 'photonix.org', href: 'https://photonix.org', note: 'open source' },
 ]
 
-export const clients = ['Hoop', 'Genomics England', 'Tandem Bank', 'IFS', 'UK Government', 'ihateironing', 'onefinestay']
+export const clients = ['Hoop', 'Genomics England', 'Tandem Bank', 'IFS', 'UK Government', 'ihateironing', 'Xperta', 'onefinestay']
 
 export const takeOver = {
   title: 'Take over and run',
@@ -29,18 +29,27 @@ export const takeOver = {
   terms: 'a month, 30 days’ notice',
 }
 
-export const projects = [
+interface Project {
+  id: string
+  title: string
+  text: string
+  price: string
+  note?: string
+  action: string
+}
+
+export const projects: Project[] = [
   {
     id: 'cut-your-aws-bill',
     title: 'Cut your AWS bill',
-    text: 'A fixed-price project. We read the bill, rebuild what’s oversized and hand back the same system for less. Hoop’s is projected to go from $968 to $99 a month.',
+    text: 'A fixed-price project. We read the bill, rebuild what’s oversized and hand back the same system for less. Hoop’s is projected to fall by about 90%.',
     price: 'Fixed price, from £3,000',
-    note: 'For bills over £1,000 a month',
+    note: 'For bills from around £1,000 a month',
     action: 'Ask about your AWS bill',
   },
   {
     id: 'agents-for-your-team',
-    title: 'Agents for your dev team',
+    title: 'Agents for your team',
     text: 'We set up the delivery pipeline we use ourselves, inside your team. A ticket goes in. A planned, reviewed and tested pull request comes out.',
     price: 'Fixed price per pipeline',
     note: 'Built for IFS and in UK Government',
@@ -77,15 +86,17 @@ interface Quote {
 }
 
 export const hoop = {
+  href: 'https://hoop.co.uk',
   title: 'Hoop: rescued in 2021, still running',
   text: 'Hoop helps families find things to do with their children. When its new owner restarted it, the old backend wouldn’t boot and the outsourced team was leaving. We got it running, rebuilt the mobile app and website, and have run all of it since.',
   // Shown once there is a real, approved quote.
   quote: undefined as Quote | undefined,
-  bill: { before: 968, after: 99 },
+  // Dollars a month, including VAT.
+  bill: { before: 1162, after: 118 },
   facts: [
     { figure: '1M+', label: 'family downloads' },
-    { figure: '13', label: 'repositories, one pipeline' },
-    { figure: '5 years', label: 'in our care' },
+    { figure: '13', label: 'separate parts, run as one' },
+    { figure: '2021', label: 'in our care since' },
   ],
 }
 
@@ -99,13 +110,15 @@ export const stations = [
   { title: 'Release', text: 'Shipped, then checked in production' },
 ]
 
+/** Newest first. */
 export const work = [
-  { client: 'Genomics England', text: 'Case tracking for the newborn Generation Study', years: '2024 to 2025' },
   { client: 'IFS', text: 'An AI-first integration product, and the agent pipeline that built it', years: '2026' },
   { client: 'UK Government', text: 'Internal AI tools, search over documents and coding assistants', years: '2025 to 2026' },
+  { client: 'Genomics England', text: 'Case tracking for the newborn Generation Study', years: '2024 to 2025' },
   { client: 'ihateironing', text: 'Took over the whole technical operation of a booking platform', years: '2020 to 2021' },
   { client: 'Xperta', text: 'Took over a legal marketplace from its agency', years: '2020 to 2021' },
   { client: 'Tandem Bank', text: 'Machine-learning models taken from prototype to production', years: '2018 to 2019' },
+  { client: 'onefinestay', text: 'Payments, operations tools and mobile app APIs for holiday lets', years: '2012 to 2014' },
 ]
 
 export const products = [

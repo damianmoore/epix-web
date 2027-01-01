@@ -16,7 +16,7 @@ import Button from './Button.astro'
 
   <button class="toggle" type="button" popovertarget="menu"><Menu size={22} aria-hidden="true" />Menu</button>
   <nav class="menu" id="menu" popover aria-label="Main">
-    <button class="toggle" type="button" popovertarget="menu" popovertargetaction="hide">
+    <button class="toggle" type="button" popovertarget="menu" popovertargetaction="hide" autofocus>
       <X size={22} aria-hidden="true" />Close
     </button>
     {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -34,13 +34,14 @@ import Button from './Button.astro'
 
 <style>
   header {
+    --bar: 36px;
     position: relative;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding-block: 36px;
+    padding-block: var(--bar);
   }
   .logo { flex: none; }
 
@@ -77,11 +78,14 @@ import Button from './Button.astro'
     height: 100dvh;
     max-height: none;
     margin: 0;
-    padding: 42px var(--page-margin);
+    /* Puts Close exactly where Menu was: 6px centres it beside the 56px logo. */
+    padding: calc(var(--bar) + 6px) var(--page-margin) 42px;
     border: 0;
     background: var(--night);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
+  :global(html:has(#menu:popover-open)) { overflow: hidden; scrollbar-gutter: stable; }
   .menu:popover-open { display: flex; flex-direction: column; align-items: stretch; }
   .menu .toggle { display: inline-flex; align-self: flex-end; margin-bottom: 24px; }
   .menu > a {
@@ -94,6 +98,9 @@ import Button from './Button.astro'
   @media (max-width: 1019px) {
     .wide { display: none; }
     .toggle { display: inline-flex; }
-    header { padding-block: 24px; }
+    header { --bar: 24px; }
+  }
+  @media (max-height: 700px) {
+    header { --bar: 16px; }
   }
 </style>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://epixstudios.co.uk/sitemap.xml

@@ -14,7 +14,7 @@ interface Link {
 }
 
 export const mainNav: Link[] = [
-  { label: 'Run your app', href: '/#run-your-app' },
+  { label: 'Take over and run', href: '/#run-your-app' },
   { label: 'Cut your AWS bill', href: '/#cut-your-aws-bill' },
   { label: 'Agents for your team', href: '/#agents-for-your-team' },
   { label: 'Work', href: '/#work' },
@@ -25,7 +25,7 @@ export const footerNav: { title: string; links: Link[] }[] = [
   {
     title: 'Services',
     links: [
-      { label: 'Run your app', href: '/#run-your-app' },
+      { label: 'Take over and run', href: '/#run-your-app' },
       { label: 'Cut your AWS bill', href: '/#cut-your-aws-bill' },
       { label: 'Agents for your team', href: '/#agents-for-your-team' },
     ],
@@ -44,6 +44,13 @@ export const footerNav: { title: string; links: Link[] }[] = [
     links: [
       { label: 'Our products', href: '/#our-products' },
       { label: 'Projects and notes', href: '/projects' },
+    ],
+  },
+  {
+    title: 'Elsewhere',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/damianmoore' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/damian-moore-48272923/' },
     ],
   },
 ]

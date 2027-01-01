@@ -19,7 +19,7 @@ import TextLink from '../TextLink.astro'
   h2 { flex: 0 1 220px; color: var(--fog); font: 400 var(--body)/1.45 var(--font-text); letter-spacing: 0; }
   .products { flex: 1 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px 40px; }
   h3 { font-size: var(--title); line-height: 1.3; }
-  h3 a { text-decoration: none; transition: color var(--quick); }
+  h3 a { display: inline-block; margin-block: -7px; padding-block: 7px; text-decoration: none; transition: color var(--quick); }
   h3 a:hover { color: var(--lime); }
   p { margin-top: 4px; color: var(--haze); font-size: var(--caption); line-height: 1.45; }
 </style>

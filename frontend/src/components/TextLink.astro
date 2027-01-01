@@ -12,6 +12,10 @@ const { href, tone = 'lime' } = Astro.props
 
 <style>
   .link {
+    /* A full-size touch target that takes up no more room than the words. */
+    display: inline-block;
+    margin-block: -10px;
+    padding-block: 10px;
     font-size: 1.125rem;
     font-weight: 600;
     text-underline-offset: 5px;

@@ -4,7 +4,8 @@
 
 html {
   color-scheme: dark;
-  background: var(--night);
+  /* Shows when the page is pulled past its end, so it matches the footer. */
+  background: var(--pitch);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 2rem;
@@ -20,6 +21,7 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  background: var(--night);
   color: var(--fog);
   font: 400 var(--body)/1.5 var(--font-text);
   -webkit-font-smoothing: antialiased;

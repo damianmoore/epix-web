@@ -1,5 +1,4 @@
 ---
-import { bookingLink } from '../../data/site'
 import { inOurCare } from '../../data/home'
 import { TRAIL } from '../../lib/spheres/arrangements'
 import Backdrop from '../Backdrop.astro'
@@ -28,7 +27,7 @@ import TextLink from '../TextLink.astro'
             fixed monthly fee.
           </p>
           <div class="actions">
-            <Button href={bookingLink}>Book a call</Button>
+            <Button href="#contact">Book a call</Button>
             <TextLink href="#how-a-takeover-works" tone="mist">See how a takeover works</TextLink>
           </div>
         </div>
@@ -50,7 +49,8 @@ import TextLink from '../TextLink.astro'
   .hero {
     position: relative;
     display: grid;
-    grid-template-rows: auto minmax(clamp(200px, 26svh, 500px), 1fr) auto;
+    /* The spheres give up their room first, so the button stays on screen on short windows. */
+    grid-template-rows: auto minmax(clamp(40px, 80svh - 450px, 500px), 1fr) auto;
     min-height: min(100svh, 1180px);
     overflow: clip;
   }
@@ -126,5 +126,19 @@ import TextLink from '../TextLink.astro'
 
   @media (max-width: 860px) {
     .care { flex-basis: 100%; }
+  }
+  @media (max-width: 340px) {
+    h1 { font-size: 2.375rem; }
+  }
+  @media (max-height: 700px) {
+    .lower { margin-top: 20px; }
+    .actions { margin-top: 20px; }
+  }
+  /* A phone on its side: the button goes beside the words. */
+  @media (max-height: 500px) and (min-width: 560px) {
+    .hero { grid-template-rows: auto 16px auto; }
+    .pitch { display: flex; flex: 1 1 100%; align-items: center; gap: 32px; max-width: none; }
+    .pitch p { flex: 1; font-size: var(--body); }
+    .actions { flex: none; margin-top: 0; }
   }
 </style>
