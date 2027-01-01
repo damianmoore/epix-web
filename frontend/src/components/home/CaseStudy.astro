@@ -2,9 +2,9 @@
 import { hoop } from '../../data/home'
 import Button from '../Button.astro'
 import TextLink from '../TextLink.astro'
+import { dollars } from '../../lib/dollars'
 
 const { before, after } = hoop.bill
-const dollars = (amount: number) => `$${amount.toLocaleString('en-GB')}`
 ---
 
 <section aria-labelledby="hoop-title">
@@ -26,7 +26,7 @@ const dollars = (amount: number) => `$${amount.toLocaleString('en-GB')}`
     </div>
 
     <div class="evidence">
-      <figure class="chart">
+      <figure class="chart" data-before={before} data-after={after}>
         <figcaption>Hoop’s AWS bill, a month including VAT</figcaption>
         <dl>
           <div class="bar before">
@@ -35,7 +35,11 @@ const dollars = (amount: number) => `$${amount.toLocaleString('en-GB')}`
           </div>
           <div class="bar after">
             <dt>Projected, same product</dt>
-            <dd><span>{dollars(after)}</span><i style={`--size: ${after / before}`}></i></dd>
+            <dd>
+              <span class="visually-hidden">{dollars(after)}</span>
+              <span class="amount" aria-hidden="true">{dollars(after)}</span>
+              <i style={`--size: ${after / before}`}></i>
+            </dd>
           </div>
         </dl>
       </figure>
@@ -45,6 +49,54 @@ const dollars = (amount: number) => `$${amount.toLocaleString('en-GB')}`
     </div>
   </div>
 </section>
+
+<script>
+  import { dollars } from '../../lib/dollars'
+  import { motionAllowed } from '../../lib/spheres/motion'
+
+  const DURATION = 2200
+  /** Fast at first, then a long settle. */
+  const ease = (t: number) => 1 - (1 - t) ** 4
+
+  const chart = document.querySelector<HTMLElement>('.chart')
+  const amount = chart?.querySelector<HTMLElement>('.after .amount')
+  const bar = chart?.querySelector<HTMLElement>('.after i')
+
+  if (chart && amount && bar && motionAllowed()) {
+    const before = Number(chart.dataset.before)
+    const after = Number(chart.dataset.after)
+    const show = (value: number) => {
+      amount.textContent = dollars(Math.round(value))
+      bar.style.setProperty('--size', String(value / before))
+    }
+
+    const drop = () => {
+      let start: number | undefined
+      const step = (now: number) => {
+        start ??= now
+        // Motion may have been paused since the page loaded.
+        const t = motionAllowed() ? Math.min((now - start) / DURATION, 1) : 1
+        show(before + (after - before) * ease(t))
+        if (t < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+
+    show(before)
+    new IntersectionObserver(
+      (entries, observer) => {
+        const entry = entries.at(-1)
+        if (!entry) return
+        // A card taller than the screen counts once it nearly fills it.
+        const fills = entry.intersectionRect.height >= (entry.rootBounds?.height ?? innerHeight) * 0.9
+        if (entry.intersectionRatio < 0.99 && !fills) return
+        observer.disconnect()
+        drop()
+      },
+      { threshold: Array.from({ length: 101 }, (_, i) => i / 100) },
+    ).observe(chart)
+  }
+</script>
 
 <style>
   section { padding-block: var(--section-gap); background: var(--dusk); }
