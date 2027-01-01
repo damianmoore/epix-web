@@ -1,5 +1,5 @@
-Welcome to epixweb's documentation!
-=====================================
+Welcome to epix-web's documentation!
+======================================
 
 Contents:
 

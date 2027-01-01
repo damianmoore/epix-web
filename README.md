@@ -1,4 +1,4 @@
-# epixweb
+# epix-web
 
 Running the project should be simple if you have Make, Docker and Docker Compose installed. Run the following:
 

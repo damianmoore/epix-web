@@ -19,8 +19,8 @@ Creating the Virtual Environment
 
 First, create a clean base environment using virtualenv::
 
-    virtualenv epixweb
-    cd epixweb
+    virtualenv epix-web
+    cd epix-web
     source bin/activate
 
 
@@ -29,7 +29,7 @@ Installing the Project
 
 Install the requirements and the project source::
 
-	cd path/to/your/epixweb/repository
+	cd path/to/your/epix-web/repository
     pip install -r requirements.pip
     pip install -e .
 

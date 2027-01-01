@@ -2,7 +2,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name='epixweb',
+    name='epix-web',
     version='0.1',
     description="",
     author="Damian Moore",
