@@ -1,5 +1,6 @@
 ---
 import PostGrid from '../components/PostGrid.astro'
+import { pages } from '../data/site'
 import Base from '../layouts/Base.astro'
 import { getPosts } from '../lib/api'
 
@@ -9,10 +10,7 @@ const posts = await getPosts()
 Astro.response.headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=600')
 ---
 
-<Base
-  title="Projects and notes"
-  description="Side projects, experiments and notes by Damian Moore, going back to 2008."
->
+<Base {...pages.projects} image="/og/projects.jpg">
   <div class="wrap">
     <h1>Projects and notes</h1>
     <p>Things Damian Moore has made, taken apart and written up since 2008.</p>

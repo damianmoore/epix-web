@@ -1,13 +1,11 @@
 ---
 import SocialLinks from '../components/SocialLinks.astro'
 import { earlierJobs, education, interests, jobs, skills } from '../data/cv'
+import { pages } from '../data/site'
 import Document from '../layouts/Document.astro'
 ---
 
-<Document
-  title="About"
-  description="Damian Moore runs Epix Studios. Key skills, work history since 2008, interests and education."
->
+<Document {...pages.about} image="/og/about.jpg">
   <h1>About</h1>
   <p class="lead">
     I’m Damian Moore and I run Epix Studios. I’ve been building web applications, data pipelines and AI tools for

@@ -6,6 +6,18 @@ export const site = {
   legal: 'Epix Studios Limited. Registered in England and Wales, company number 08933101. Ashford, Kent.',
 }
 
+/** Used by the pages themselves and by their share images. */
+export const pages = {
+  about: {
+    title: 'About',
+    description: 'Damian Moore runs Epix Studios. Key skills, work history since 2008, interests and education.',
+  },
+  projects: {
+    title: 'Projects and notes',
+    description: 'Side projects, experiments and notes by Damian Moore, going back to 2008.',
+  },
+}
+
 export const bookingLink = `mailto:${site.email}?subject=${encodeURIComponent('Book a call')}`
 
 interface Link {

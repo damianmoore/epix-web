@@ -12,12 +12,19 @@ interface Props {
   /** The homepage draws the header inside its hero. */
   header?: boolean
   noindex?: boolean
+  /** The path of the share image. See lib/og.ts. */
+  image?: string
+  /** When a blog post or project was written, as an ISO date. Marks the page as an article. */
+  published?: string
 }
 
-const { title, description = site.description, header = true, noindex = false } = Astro.props
+const { title, description = site.description, header = true, noindex = false, image: imagePath = '/og/home.jpg', published } = Astro.props
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: we take over and run your app`
 const canonical = new URL(Astro.url.pathname.replace(/(\/index)?(\.html)?\/?$/, '') || '/', Astro.site)
-const image = new URL('/og.jpg', Astro.site)
+const image = new URL(imagePath, Astro.site)
+// The site's name is in og:site_name, so it isn't repeated here.
+const socialTitle = title ?? fullTitle
+const imageAlt = `${socialTitle}, with the Epix Studios logo and its caterpillar of lime green spheres`
 const organisation = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -31,6 +38,19 @@ const organisation = {
   founder: { '@type': 'Person', name: 'Damian Moore' },
   address: { '@type': 'PostalAddress', addressLocality: 'Ashford', addressRegion: 'Kent', addressCountry: 'GB' },
 }
+const article = published && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  image,
+  url: canonical,
+  datePublished: published,
+  author: { '@type': 'Person', name: 'Damian Moore', url: new URL('/about', Astro.site) },
+  publisher: { '@type': 'Organization', name: site.name, url: Astro.site },
+}
+/** Escapes "<", so text from a post can't close the script element. */
+const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c')
 ---
 
 <!doctype html>
@@ -48,15 +68,26 @@ const organisation = {
     <link rel="icon" href="/static/img/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {published && <meta property="article:published_time" content={published} />}
+    {published && <meta property="article:author" content={new URL('/about', Astro.site)} />}
     <meta name="twitter:card" content="summary_large_image" />
-    {Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />}
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={jsonLd(organisation)} />}
+    {article && <script is:inline type="application/ld+json" set:html={jsonLd(article)} />}
     <Analytics />
   </head>
   <body>

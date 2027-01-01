@@ -15,6 +15,28 @@ export type Block = { type: 'html'; html: string } | { type: 'gallery'; images: 
 const marked = new Marked(gfmHeadingId())
 const GALLERY = /(\[!gallery-images .+?\]\])/
 
+/** Posts are typed with straight quotes. The style guide wants curly ones. */
+export function curlyQuotes(text: string) {
+  return text
+    .replace(/(^|[\s([{\u2013\u2014])"/g, '$1“')
+    .replace(/"/g, '”')
+    // Words that lost their start, including what follows a link: "GitHub's".
+    .replace(/^'(?=(?:s|t|d|m|re|ve|ll)\b)/, '’')
+    .replace(/(^|[\s([{\u2013\u2014“])'(?!\d\ds?\b)/g, '$1‘')
+    .replace(/'/g, '’')
+}
+
+/** The start of a post's first paragraph as plain text, for descriptions. */
+export function describePost(content: string): string | undefined {
+  const html = parsePost(content).find((block) => block.type === 'html')?.html ?? ''
+  const text = html.match(/<p>(.*?)<\/p>/s)?.[1]
+    ?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+    // Already escaped by the Markdown parser, and whatever shows it escapes it again.
+    .replace(/&quot;/g, '"').replace(/&#39;/g, '’').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  if (!text || text.length <= 200) return text || undefined
+  return `${text.slice(0, 199).replace(/[\s,.;:–—-]*\s\S*$/, '')}…`
+}
+
 /** Splits a post into HTML and the image galleries that Django expands from [!gallery-dir]. */
 export function parsePost(content: string): Block[] {
   return content.split(GALLERY).flatMap((part): Block[] => {
