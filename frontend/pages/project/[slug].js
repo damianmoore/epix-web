@@ -6,7 +6,8 @@ import {markdownToReact} from '../../utils/text'
 const Project = props => (
   <DocumentLayout title={props.post.name}>
     <h1>{props.post.name}</h1>
-    <div className="date">{longDate(props.post.created)} ({fuzzyDate(props.post.created)})</div>
+    {/* Dates are relative to the current time and timezone so can differ between server and browser */}
+    <div className="date" suppressHydrationWarning>{longDate(props.post.created)} ({fuzzyDate(props.post.created)})</div>
     {markdownToReact(props.post.content)}
     <style jsx>{`
       .date {
