@@ -130,6 +130,8 @@ export async function mount(canvas: HTMLCanvasElement, section: HTMLElement, sce
 
   new IntersectionObserver(([entry]) => {
     actor.visible = entry?.isIntersecting ?? false
+    // The loop is about to skip this scene, so let it see that it has gone and reset.
+    if (!actor.visible && actors.has(actor)) draw(actor, performance.now(), 0, false)
     schedule()
   }, { rootMargin: '80px' }).observe(canvas)
   new ResizeObserver(redrawStill).observe(section)

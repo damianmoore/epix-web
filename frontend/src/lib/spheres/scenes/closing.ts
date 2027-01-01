@@ -56,6 +56,11 @@ export const closing: SceneFactory = () => {
           r: lerp((TRAIL_RADII[i] ?? home.r) * ballScale, finalRadius, gather),
         }
       })
+      // Once they are all below the screen, go straight back to the start, ready to play in full again.
+      if (progress === 0 && beads.every((bead) => top + bead.y - bead.r > viewportHeight)) {
+        risen = 0
+        gathered.fill(0)
+      }
       return [core, ...beads]
     },
   }

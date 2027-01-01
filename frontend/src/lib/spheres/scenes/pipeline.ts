@@ -22,6 +22,8 @@ export const pipeline: SceneFactory = (section) => {
         ? clamp((viewportHeight * 0.6 - top) / height)
         : clamp((viewportHeight * 0.82 - top - height / 2) / (viewportHeight * 0.5))
       const end = stations.length - 1
+      // Once the line is below the screen, go straight back to the start, ready to play in full again.
+      if (top >= viewportHeight) position = 0
       position = followSlowly(position, progress * end, 4, MAX_SPEED, delta)
 
       const index = Math.min(end - 1, Math.floor(position))

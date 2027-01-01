@@ -19,13 +19,16 @@ export const takeover: SceneFactory = (section) => {
 
   return {
     merge: () => 40 * scale,
-    update({ time, delta, width, height, viewportHeight }) {
+    update({ time, delta, width, height, top: canvasTop, viewportHeight }) {
       const arrived = steps.map((step, i) => {
         if (i === 0) return 1
         const progress = clamp((START - step.getBoundingClientRect().top / viewportHeight) / (START - HOME))
         // With motion off a ball is either there or not.
         return delta >= 1 ? Math.round(progress) : progress
       })
+
+      // Once the panel is below the screen, go straight back to the start, ready to play in full again.
+      if (canvasTop >= viewportHeight) joined.forEach((_, i) => { joined[i] = arrived[i] ?? 0 })
 
       const layout = width > height ? STEPS_WIDE : STEPS_TALL
       scale = Math.min(width / layout.width, height / layout.height)
