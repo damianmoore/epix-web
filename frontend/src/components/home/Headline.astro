@@ -1,0 +1,119 @@
+---
+import { reasons } from '../../data/home'
+
+/** The reasons turn like the reel of a fruit machine. Without scripts or motion, only the first one shows. */
+---
+
+<h1 id="headline">
+  <span class="reel">
+    {reasons.map(({ noun, verb }) => (
+      <span class="reason"><span class="your">Your</span> {noun} <span class="verb">{verb}</span> </span>
+    ))}
+  </span>
+  <span class="promise">We’ll take it from here.</span>
+</h1>
+
+<script>
+  import { motionAllowed, onMotionChange } from '../../lib/spheres/motion'
+
+  /** How long each reason stays up, in milliseconds. */
+  const REST = 3600
+  /** How long a spin takes, in milliseconds. */
+  const DURATION = 1300
+  /** How far the reel runs past its reason before it settles back, in reasons. */
+  const OVERSHOOT = 0.08
+  /** The share of a spin spent getting there. The rest is settling back. */
+  const ARRIVAL = 0.82
+
+  const headline = document.querySelector<HTMLElement>('#headline')
+  const reasons = [...(headline?.querySelectorAll<HTMLElement>('.reason') ?? [])]
+  const count = reasons.length
+  /** Once all the way round, then on to the next. */
+  const steps = count + 1
+
+  /** How many reasons have gone by at `t`, from 0 to 1. */
+  function travel(t: number) {
+    if (t < ARRIVAL) return (steps + OVERSHOOT) * (1 - (1 - t / ARRIVAL) ** 2.4)
+    const back = (t - ARRIVAL) / (1 - ARRIVAL)
+    return steps + OVERSHOOT * (1 - back) ** 2
+  }
+
+  /** Reasons come in from below and leave above, and the last is followed by the first. */
+  function turnTo(position: number) {
+    reasons.forEach((reason, i) => {
+      const turn = (((i - position) % count) + count) % count
+      const offset = turn > count / 2 ? turn - count : turn
+      reason.style.transform = offset ? `translateY(${offset * 100}%)` : 'none'
+    })
+  }
+
+  if (headline && count > 1) {
+    let current = 0
+    let onScreen = false
+    let timer: number | undefined
+    let frame: number | undefined
+
+    const rest = () => {
+      clearTimeout(timer)
+      timer = onScreen && motionAllowed() ? window.setTimeout(spin, REST) : undefined
+    }
+
+    const land = () => {
+      if (frame !== undefined) cancelAnimationFrame(frame)
+      frame = undefined
+      current = (current + 1) % count
+      turnTo(current)
+      rest()
+    }
+
+    const spin = () => {
+      let start: number | undefined
+      const step = (now: number) => {
+        start ??= now
+        const t = (now - start) / DURATION
+        if (t >= 1) return land()
+        turnTo(current + travel(t))
+        frame = requestAnimationFrame(step)
+      }
+      frame = requestAnimationFrame(step)
+    }
+
+    // Paused part way through a spin, it goes straight to the reason it was heading for.
+    onMotionChange(() => (frame === undefined ? rest() : land()))
+
+    new IntersectionObserver((entries) => {
+      onScreen = entries.at(-1)?.isIntersecting ?? false
+      if (frame === undefined) rest()
+    }).observe(headline)
+  }
+</script>
+
+<style>
+  h1 {
+    container-type: inline-size;
+    /* The first part keeps “Your prototype” on one line on the narrowest phones. */
+    font-size: min((100vw - 2 * var(--page-margin)) / 6.5, clamp(2.75rem, min(1.9rem + 5.4vw, 11.5svh), 6.75rem));
+    letter-spacing: -.01em;
+  }
+  .promise { display: block; }
+
+  /* A window on to one reason. They share a cell, so it's always the size of the largest. */
+  .reel { display: grid; position: relative; margin-bottom: -.04em; overflow: clip; }
+  /* The padding is just enough for the tails of letters. The reel's margin takes some of it back, which
+     leaves a gap between the window and the line below. */
+  .reason { grid-area: 1 / 1; padding-bottom: .1em; white-space: nowrap; }
+  .reason:not(:first-child) { transform: translateY(100%); }
+
+  /* This one stays still while the reasons go by, each with a gap where its own would be.
+     Screen readers skip it and read every reason in full. */
+  .reel::before { content: 'Your'; content: 'Your' / ''; position: absolute; top: 0; left: 0; }
+  .your { opacity: 0; }
+
+  /* Too narrow for the longest reason on one line: they all take two, so the page never moves.
+     “Your” then turns with the rest, as the second lines would run into it. */
+  @container (width < 10.2em) {
+    .verb { display: block; }
+    .reel::before { display: none; }
+    .your { opacity: 1; }
+  }
+</style>

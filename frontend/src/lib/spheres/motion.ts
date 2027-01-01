@@ -1,5 +1,5 @@
 /**
- * Whether the spheres may move. Follows the system's reduced motion setting until the visitor
+ * Whether the spheres and other decoration may move. Follows the system's reduced motion setting until the visitor
  * uses the pause button, and then remembers their choice.
  */
 const KEY = 'motion'

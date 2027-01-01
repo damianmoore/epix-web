@@ -8,8 +8,9 @@ import SectionHeading from '../SectionHeading.astro'
 
 <section aria-labelledby="services-title">
   <div class="wrap">
-    <SectionHeading id="services-title" title="Three ways to work with us">
-      One is a monthly fee. Two are fixed price. None of them is a day rate.
+    <SectionHeading id="services-title" title="Three jobs we take on">
+      Most jobs are a monthly fee or a fixed price, agreed before we start. We can work by the day when that suits the job
+      better.
     </SectionHeading>
 
     <article class="feature" id="run-your-app">
@@ -31,7 +32,7 @@ import SectionHeading from '../SectionHeading.astro'
         <h3>{title}</h3>
         <p class="text">{text}</p>
         <p class="price"><strong>{price}</strong>{note}</p>
-        <a class="open" href="#contact" aria-label={action}><ArrowDown size={22} aria-hidden="true" /></a>
+        <a class="open" href="/#contact" aria-label={action}><ArrowDown size={22} aria-hidden="true" /></a>
       </article>
     ))}
   </div>
@@ -96,12 +97,14 @@ import SectionHeading from '../SectionHeading.astro'
     border: 1.5px solid var(--control);
     border-radius: 50%;
     color: var(--mist);
-    transition: border-color var(--quick), color var(--quick), transform var(--quick);
+    transition: border-color var(--quick), color var(--quick);
   }
+  .open :global(svg) { transition: transform var(--quick); }
   /* The whole row is the link. */
   .open::after { content: ''; position: absolute; inset: 0; }
   .project:hover .open { border-color: var(--lime); color: var(--lime); }
-  .project:active .open { transform: scale(.96); }
+  /* On the icon, as a transform on the link would shrink its click area to the circle and lose the click. */
+  .project:active .open :global(svg) { transform: scale(.88); }
 
   @media (max-width: 1120px) {
     .project { grid-template-columns: minmax(0, 1fr) 180px 52px; }

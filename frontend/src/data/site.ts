@@ -1,7 +1,7 @@
 export const site = {
   name: 'Epix Studios',
   description:
-    'Epix Studios takes over web and mobile apps that have lost their developer or agency, then runs them for a fixed monthly fee.',
+    'Epix Studios takes over web and mobile apps from agencies, freelancers and AI tools, then runs them for a fixed monthly fee.',
   email: 'hello@epixstudios.co.uk',
   legal: 'Epix Studios Limited. Registered in England and Wales, company number 08933101.',
 }
@@ -31,7 +31,7 @@ interface Link {
 export const mainNav: Link[] = [
   { label: 'Take over and run', href: '/#run-your-app' },
   { label: 'Cut your AWS bill', href: '/#cut-your-aws-bill' },
-  { label: 'Agents for your team', href: '/#agents-for-your-team' },
+  { label: 'Automate the busywork', href: '/#automate-the-busywork' },
   { label: 'Work', href: '/#work' },
   { label: 'About', href: '/about' },
 ]
@@ -42,7 +42,7 @@ export const footerNav: { title: string; links: Link[] }[] = [
     links: [
       { label: 'Take over and run', href: '/#run-your-app' },
       { label: 'Cut your AWS bill', href: '/#cut-your-aws-bill' },
-      { label: 'Agents for your team', href: '/#agents-for-your-team' },
+      { label: 'Automate the busywork', href: '/#automate-the-busywork' },
     ],
   },
   {
