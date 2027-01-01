@@ -29,6 +29,7 @@ develop-eggs
 .installed.cfg
 lib
 !frontend/src/lib
+!.claude/skills/*/scripts/lib
 lib64
 __pycache__
 
