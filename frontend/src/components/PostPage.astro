@@ -30,6 +30,7 @@ const neighbours = index < 0 ? [] : [
   description={description}
   image={`/og/${post.type}/${encodeURIComponent(post.slug)}.jpg`}
   published={post.created}
+  modified={post.updated}
 >
   <p class="up"><a href="/projects">Projects and notes</a></p>
   <h1>{name}</h1>

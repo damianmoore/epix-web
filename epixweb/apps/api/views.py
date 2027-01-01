@@ -43,6 +43,7 @@ def posts(request):
             'coverImage': cover_image,
             'photos': photos,
             'created': gallery.created.isoformat(),
+            'updated': gallery.updated.isoformat(),
         })
 
     for post in Post.objects.filter(status='published').order_by('-created'):
@@ -62,6 +63,7 @@ def posts(request):
             'summary': summary,
             'coverImage': cover_image,
             'created': post.created.isoformat(),
+            'updated': post.updated.isoformat(),
         })
 
     for project in Project.objects.filter(status='published').order_by('-created'):
@@ -81,6 +83,7 @@ def posts(request):
             'summary': summary,
             'coverImage': cover_image,
             'created': project.created.isoformat(),
+            'updated': project.updated.isoformat(),
         })
 
     data = sorted(data, key=lambda post: post['created'], reverse=True)
@@ -94,6 +97,7 @@ def blog(request, slug):
         'name':     post.title,
         'content':  expand_custom_markdown(post.content),
         'created':  post.created.isoformat(),
+        'updated':  post.updated.isoformat(),
         'type':     'blog',
         'slug':     post.slug,
     }
@@ -107,6 +111,7 @@ def project(request, slug):
         'name':     post.title,
         'content':  expand_custom_markdown(post.content),
         'created':  post.created.isoformat(),
+        'updated':  post.updated.isoformat(),
         'type':     'blog',
         'slug':     post.slug,
     }

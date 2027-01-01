@@ -11,6 +11,8 @@ export interface PostSummary {
   summary?: string
   coverImage: string | null
   created: string
+  /** When it was last saved. */
+  updated: string
 }
 
 export interface Post {
@@ -20,6 +22,8 @@ export interface Post {
   /** Markdown, with our own [!gallery-images] extension. */
   content: string
   created: string
+  /** When it was last saved. */
+  updated: string
 }
 
 async function get<T>(path: string): Promise<T | null> {

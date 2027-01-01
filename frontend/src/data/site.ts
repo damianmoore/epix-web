@@ -6,6 +6,9 @@ export const site = {
   legal: 'Epix Studios Limited. Registered in England and Wales, company number 08933101. Ashford, Kent.',
 }
 
+/** The RSS feed of projects and blog posts. */
+export const feedPath = '/projects/feed.xml'
+
 /** Used by the pages themselves and by their share images. */
 export const pages = {
   about: {

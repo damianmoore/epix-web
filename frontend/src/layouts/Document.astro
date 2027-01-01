@@ -8,12 +8,14 @@ interface Props {
   image: string
   /** When a blog post or project was written, as an ISO date. */
   published?: string
+  /** When it was last changed, as an ISO date. */
+  modified?: string
 }
 
-const { title, description, image, published } = Astro.props
+const { title, description, image, published, modified } = Astro.props
 ---
 
-<Base title={title} image={image} {...(description ? { description } : {})} {...(published ? { published } : {})}>
+<Base title={title} image={image} {...(description ? { description } : {})} {...(published ? { published } : {})} {...(modified ? { modified } : {})}>
   <article class="wrap prose"><slot /></article>
 </Base>
 
