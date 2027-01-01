@@ -3,7 +3,7 @@ export const site = {
   description:
     'Epix Studios takes over web and mobile apps that have lost their developer or agency, then runs them for a fixed monthly fee.',
   email: 'hello@epixstudios.co.uk',
-  legal: 'Epix Studios Limited. Registered in England and Wales, company number 08933101. Ashford, Kent.',
+  legal: 'Epix Studios Limited. Registered in England and Wales, company number 08933101.',
 }
 
 /** The RSS feed of projects and blog posts. */
@@ -21,7 +21,7 @@ export const pages = {
   },
 }
 
-export const bookingLink = `mailto:${site.email}?subject=${encodeURIComponent('Book a call')}`
+export const bookingLink = 'https://cal.com/damianmoore/30min'
 
 interface Link {
   label: string

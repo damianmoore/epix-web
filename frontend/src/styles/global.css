@@ -52,7 +52,8 @@ h3 {
   line-height: 1.1;
 }
 
-p { text-wrap: pretty; }
+/* No single words left on a last line. Firefox has no `pretty`, so it balances instead. */
+p, dt, dd, li, figcaption { text-wrap: balance; text-wrap: pretty; }
 a { color: inherit; }
 
 :focus-visible {

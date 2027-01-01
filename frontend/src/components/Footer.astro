@@ -1,12 +1,12 @@
 ---
-import logo from '../assets/logo.svg'
+import Mark from '../assets/mark.svg'
 import { footerNav, site } from '../data/site'
 ---
 
 <footer>
   <div class="wrap inner">
     <div class="about">
-      <a class="logo" href="/"><img src={logo.src} width="161" height="72" alt={site.name} loading="lazy" /></a>
+      <a class="logo" href="/" aria-label={site.name}><Mark width="44" height="44" aria-hidden="true" /></a>
       <p class="legal">© {new Date().getFullYear()} {site.legal}</p>
     </div>
     <nav aria-label="Footer">
@@ -32,7 +32,9 @@ import { footerNav, site } from '../data/site'
     padding-block: 64px;
   }
   .about { max-width: 420px; }
-  .logo { display: inline-block; }
+  .logo { display: inline-block; color: var(--haze); transition: color var(--quick); }
+  .logo:hover { color: var(--lime); }
+  .logo :global(svg) { display: block; }
   .legal { margin-top: 20px; color: var(--haze); font-size: var(--small); line-height: 1.6; }
   nav { display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 5.5vw, 80px); }
   .title { color: var(--haze); font-size: var(--small); line-height: 1.4; }

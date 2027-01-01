@@ -2,7 +2,7 @@
 import Menu from '@lucide/astro/icons/menu'
 import X from '@lucide/astro/icons/x'
 import logo from '../assets/logo.svg'
-import { mainNav, site } from '../data/site'
+import { bookingLink, mainNav, site } from '../data/site'
 import Button from './Button.astro'
 ---
 
@@ -11,7 +11,7 @@ import Button from './Button.astro'
 
   <nav class="wide" aria-label="Main">
     {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
-    <Button href="/#contact" variant="outline">Book a call</Button>
+    <Button href={bookingLink} variant="outline">Book a call</Button>
   </nav>
 
   <button class="toggle" type="button" popovertarget="menu"><Menu size={22} aria-hidden="true" />Menu</button>
@@ -20,7 +20,7 @@ import Button from './Button.astro'
       <X size={22} aria-hidden="true" />Close
     </button>
     {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
-    <div class="call"><Button href="/#contact">Book a call</Button></div>
+    <div class="call"><Button href={bookingLink}>Book a call</Button></div>
   </nav>
 </header>
 

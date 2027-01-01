@@ -1,5 +1,6 @@
 ---
 import { inOurCare } from '../../data/home'
+import { bookingLink } from '../../data/site'
 import { TRAIL } from '../../lib/spheres/arrangements'
 import Backdrop from '../Backdrop.astro'
 import Button from '../Button.astro'
@@ -28,7 +29,7 @@ import TextLink from '../TextLink.astro'
             fixed monthly fee.
           </p>
           <div class="actions">
-            <Button href="#contact">Book a call</Button>
+            <Button href={bookingLink}>Book a call</Button>
             <TextLink href="#how-a-takeover-works" tone="mist">See how a takeover works</TextLink>
           </div>
         </div>

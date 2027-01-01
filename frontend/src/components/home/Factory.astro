@@ -32,7 +32,7 @@ import SphereCanvas from '../SphereCanvas.astro'
   .panel {
     position: relative;
     margin-top: clamp(40px, 5.5vw, 80px);
-    padding: 96px 24px 56px clamp(40px, 3.9vw, 56px);
+    padding: 56px 24px 40px;
     border-radius: var(--radius-panel);
     overflow: hidden;
   }
@@ -42,24 +42,24 @@ import SphereCanvas from '../SphereCanvas.astro'
     display: grid;
     grid-template-columns: repeat(var(--count), 1fr);
   }
-  /* The track runs between the dots of the first and last stations. Each dot is 16px wide. */
+  /* The track runs between the dots of the first and last stations. Both sit in the middle of their columns. */
   .line::before, .line::after {
     content: '';
     position: absolute;
     top: 15px;
-    left: 8px;
+    left: calc(50% / var(--count));
     width: calc(100% - 100% / var(--count));
     height: 2px;
     background: var(--control);
   }
   .line::after { background: var(--lime); transform: scaleX(var(--progress)); transform-origin: 0 50%; }
 
-  li { position: relative; z-index: 1; padding-right: 16px; }
+  li { position: relative; z-index: 1; padding-inline: 8px; text-align: center; }
   .dot {
     display: block;
     width: 16px;
     height: 16px;
-    margin: 8px 0 32px;
+    margin: 8px auto 48px;
     border: 2px solid var(--lime);
     border-radius: 50%;
     background: var(--lime);
@@ -68,7 +68,7 @@ import SphereCanvas from '../SphereCanvas.astro'
   [data-state='ahead'] .dot { border-color: var(--haze); background: var(--slate); }
   h3 { font-size: 1.375rem; line-height: 1.3; transition: color 300ms ease-out; }
   [data-state='ahead'] h3 { color: var(--haze); }
-  li p { max-width: 160px; margin-top: 8px; color: var(--fog); font-size: var(--caption); line-height: 1.45; }
+  li p { max-width: 160px; margin: 8px auto 0; text-wrap: balance; white-space: pre-line; color: var(--fog); font-size: var(--caption); line-height: 1.45; }
 
   /* The ball covers the dots. It never reaches the words. */
   .panel :global(sphere-canvas) { z-index: 2; }
@@ -78,9 +78,9 @@ import SphereCanvas from '../SphereCanvas.astro'
     .line { grid-template-columns: 1fr; gap: 28px; }
     .line::before, .line::after { top: 15px; bottom: 50px; left: 17px; width: 2px; height: auto; }
     .line::after { transform: scaleY(var(--progress)); transform-origin: 50% 0; }
-    li { display: flex; gap: 28px; padding-inline: 10px; }
+    li { display: flex; gap: 28px; padding-inline: 10px; text-align: left; }
     li div { min-height: 58px; }
     .dot { flex: none; margin: 7px 0 0; }
-    li p { max-width: none; margin-top: 2px; }
+    li p { max-width: none; margin: 2px 0 0; }
   }
 </style>

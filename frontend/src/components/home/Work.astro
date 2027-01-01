@@ -7,7 +7,7 @@ import TextLink from '../TextLink.astro'
   <div class="wrap">
     <div class="intro">
       <h2 id="work-title">Other people’s production, since 2008</h2>
-      <TextLink href="/about">Damian’s work history</TextLink>
+      <TextLink href="/about">See all work</TextLink>
     </div>
     <ul class="rows">
       {work.map(({ client, text, years }) => (
@@ -31,7 +31,7 @@ import TextLink from '../TextLink.astro'
     border-top: 1px solid var(--hairline);
   }
   h3 { font-size: var(--title); line-height: 1.2; }
-  p { max-width: 420px; line-height: 1.45; }
+  p { max-width: 420px; text-wrap: balance; line-height: 1.45; }
   span { color: var(--haze); font-size: var(--caption); text-align: right; }
   @media (max-width: 1120px) {
     .wrap { grid-template-columns: 1fr; }

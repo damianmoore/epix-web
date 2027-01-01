@@ -1,5 +1,6 @@
 ---
 import { hoop } from '../../data/home'
+import { bookingLink } from '../../data/site'
 import Button from '../Button.astro'
 import TextLink from '../TextLink.astro'
 import { dollars } from '../../lib/dollars'
@@ -20,7 +21,7 @@ const { before, after } = hoop.bill
         </figure>
       )}
       <div class="actions">
-        <Button href="#contact">Book a call</Button>
+        <Button href={bookingLink}>Book a call</Button>
         <TextLink href={hoop.href} tone="mist">Visit hoop.co.uk</TextLink>
       </div>
     </div>
@@ -115,7 +116,7 @@ const { before, after } = hoop.bill
   .chart dl { display: grid; grid-template: 1fr auto / 1fr 1fr; gap: 12px 32px; margin-top: 24px; }
   /* Shared rows keep both bars on one baseline however the labels wrap. */
   .bar { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; }
-  .bar dt { grid-row: 2; color: var(--haze); font-size: var(--caption); line-height: 1.45; }
+  .bar dt { grid-row: 2; text-wrap: balance; color: var(--haze); font-size: var(--caption); line-height: 1.45; }
   .bar dd { grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
   .bar span { color: var(--fog); font: 800 clamp(2.5rem, 3.9vw, 3.5rem)/1 var(--font-display); }
   .bar i { display: block; height: calc(240px * var(--size)); border-radius: min(12px, calc(120px * var(--size))); background: var(--control); }
@@ -124,7 +125,7 @@ const { before, after } = hoop.bill
 
   .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 24px 40px; margin-top: 40px; }
   .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; }
-  .facts dt { color: var(--haze); font-size: var(--caption); line-height: 1.45; }
+  .facts dt { text-wrap: balance; color: var(--haze); font-size: var(--caption); line-height: 1.45; }
   .facts dd { color: var(--mist); font: 800 2.5rem/1.2 var(--font-display); white-space: nowrap; }
 
   @media (max-width: 960px) {

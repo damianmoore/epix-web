@@ -95,14 +95,14 @@ export const hoop = {
   bill: { before: 1162, after: 118 },
   facts: [
     { figure: '1M+', label: 'family downloads' },
-    { figure: '13', label: 'separate parts, run as one' },
+    { figure: '13', label: 'separate microservices, run as one' },
     { figure: '2021', label: 'in our care since' },
   ],
 }
 
 export const stations = [
   { title: 'Ticket', text: 'You ask, in plain English' },
-  { title: 'Plan', text: 'An AI agent plans it. Real decisions come to us' },
+  { title: 'Plan', text: 'An AI agent plans\u00a0it.\nReal decisions come\u00a0to\u00a0us' },
   { title: 'Build', text: 'AI agents write the change' },
   { title: 'Review', text: 'A separate AI agent reads every line' },
   { title: 'Test', text: 'Tried out in a real browser' },
