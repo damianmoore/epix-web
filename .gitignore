@@ -6,6 +6,7 @@ volumes
 static_collected
 .vscode
 frontend/.next
+.playwright-mcp/
 
 
 *.py[cod]

@@ -6,10 +6,8 @@ import ProjectCard from './cards/ProjectCard'
 
 const Card = (props) => {
   let uriHref = ''
-  let uriAs = ''
   if (props.post.type && props.post.slug) {
-    uriHref = '/' + props.post.type + '/[slug]'
-    uriAs = '/' + props.post.type + '/' + props.post.slug
+    uriHref = '/' + props.post.type + '/' + props.post.slug
   }
 
   let coverImage = ''
@@ -44,13 +42,11 @@ const Card = (props) => {
 
   return (
     <>
-      <Link href={uriHref} as={uriAs}>
-        <a>
-          <li className="container">
-            {coverImage}
-            {cardBody}
-          </li>
-        </a>
+      <Link href={uriHref} className="card-link">
+        <li className="container">
+          {coverImage}
+          {cardBody}
+        </li>
       </Link>
 
       <style jsx>{`
@@ -66,13 +62,13 @@ const Card = (props) => {
           list-style: none;
           float: left;
         }
-        a .container {
+        :global(.card-link) .container {
           text-decoration: none;
         }
-        a {
+        :global(.card-link) {
           transition: 300ms opacity;
         }
-        a:hover {
+        :global(.card-link:hover) {
           opacity: 0.9;
         }
       `}</style>

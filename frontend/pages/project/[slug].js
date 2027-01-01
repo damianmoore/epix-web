@@ -1,5 +1,3 @@
-import fetch from 'isomorphic-unfetch'
-
 import DocumentLayout from '../../components/DocumentLayout'
 import {fuzzyDate, longDate} from '../../utils/date'
 import {markdownToReact} from '../../utils/text'

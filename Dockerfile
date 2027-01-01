@@ -1,4 +1,15 @@
-FROM python:3.11-slim-bookworm
+# Build the Next.js app
+FROM node:24-trixie-slim AS frontend
+
+WORKDIR /srv/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+
+COPY frontend ./
+RUN npm run build
+
+
+FROM python:3.13-slim-trixie
 
 RUN apt-get update && \
     apt-get install -y \
@@ -19,22 +30,15 @@ RUN apt-get update && \
                /tmp/* \
                /var/tmp/*
 
-# Install Node 18 LTS (required for older webpack/Next.js versions)
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
-    apt-get install -y nodejs && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/* \
-           /tmp/* \
-           /var/tmp/*
+# Node is needed at runtime for the Next.js server
+COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
+COPY --from=frontend /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
+    ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 # Install Python dependencies
 COPY requirements.txt /srv/requirements.txt
-RUN pip install -r /srv/requirements.txt
-
-# Install Node dependencies
-WORKDIR /srv/frontend
-COPY frontend/package.json /srv/frontend/package.json
-RUN npm install
+RUN pip install --no-cache-dir -r /srv/requirements.txt
 
 # Copy project files
 COPY epixweb /srv/epixweb
@@ -42,11 +46,7 @@ COPY system /srv/system
 COPY static /srv/static
 COPY templates /srv/templates
 COPY manage.py /srv/manage.py
-
-# Build Next.js app (use legacy OpenSSL for older webpack)
-COPY frontend /srv/frontend
-ENV NODE_OPTIONS=--openssl-legacy-provider
-RUN npm run build
+COPY --from=frontend /srv/frontend /srv/frontend
 
 WORKDIR /srv
 
@@ -56,6 +56,6 @@ ENV ENV=prd
 # Collect Django static files from apps (copy files, don't use symlinks)
 RUN python manage.py collectstatic --noinput
 
-CMD supervisord -c /srv/system/supervisord.conf
+CMD ["supervisord", "-c", "/srv/system/supervisord.conf"]
 
 EXPOSE 80

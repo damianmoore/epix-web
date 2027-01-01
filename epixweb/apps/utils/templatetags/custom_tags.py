@@ -73,7 +73,7 @@ def get_latest_flickr(limit=12):
     feed = feedparser.parse(url)
     for entry in feed['entries'][:limit]:
         date = datetime(*entry['published_parsed'][:6])
-        thumbnail = re.search("src=\\\"(http://\w.+\.jpg)", entry['summary']).group(1)
+        thumbnail = re.search(r'src="(http://\w.+\.jpg)', entry['summary']).group(1)
         items.append({
             'title': entry['title'],
             'date': date,

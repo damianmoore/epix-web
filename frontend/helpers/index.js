@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-function trackPageView(url) {
+export function trackPageView(url) {
   try {
     if (window && window._paq) {
       window._paq.push(["setCustomUrl", url]);
@@ -13,7 +13,7 @@ function trackPageView(url) {
 }
 
 
-function useInterval(callback, delay) {
+export function useInterval(callback, delay) {
   const savedCallback = useRef();
 
   // Remember the latest callback.
@@ -32,8 +32,3 @@ function useInterval(callback, delay) {
     }
   }, [delay]);
 }
-
-module.exports = {
-  trackPageView,
-  useInterval,
-};

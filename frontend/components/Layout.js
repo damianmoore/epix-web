@@ -61,7 +61,6 @@ const Layout = props => (
         font-weight: 400;
         line-height: 24px;
         -webkit-font-smoothing: antialiased;
-        // overflow: hidden;
       }
       
       *, *:before, *:after {

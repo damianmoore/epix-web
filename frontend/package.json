@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "next -p $PORT",
+    "dev": "next dev -p $PORT",
     "build": "next build",
     "start": "next start -p $PORT"
   },
@@ -12,33 +12,16 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "dompurify": "^2.0.8",
-    "framer-motion": "^1.8.4",
-    "imagesloaded": "^4.1.4",
-    "isomorphic-unfetch": "^3.0.0",
-    "marked": "^0.8.0",
-    "moment": "^2.24.0",
-    "next": "^9.2.1",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-images": "^1.1.0-beta.3",
-    "react-masonry-component": "^6.2.1",
-    "react-photo-gallery": "^8.0.0",
-    "swr": "^0.1.16"
+    "framer-motion": "^15.1.0",
+    "marked": "^18.4.5",
+    "marked-gfm-heading-id": "^4.1.5",
+    "masonry-layout": "^4.2.2",
+    "moment": "^2.31.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-photo-album": "^3.6.2",
+    "yet-another-react-lightbox": "^3.33.3"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all",
-      "Chrome 38"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version",
-      ">0.2%",
-      "Chrome 38"
-    ]
-  }
+  "private": true
 }

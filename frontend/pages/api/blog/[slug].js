@@ -1,6 +1,3 @@
-import fetch from 'isomorphic-unfetch';
-
-
 export default async (req, res) => {
   const { slug } = req.query
   let url = `http://127.0.0.1:8000/api/blog/${slug}/`

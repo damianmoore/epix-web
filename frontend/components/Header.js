@@ -5,8 +5,8 @@ const Header = () => (
   <>
     <header id="header">
       <div>
-        <Link href="/"><a><img src="/static/img/logo.svg" /></a></Link>
-        <h2 className="strapline">Stuff made by <Link href="/about"><a>Damian Moore</a></Link></h2>
+        <Link href="/"><img src="/static/img/logo.svg" /></Link>
+        <h2 className="strapline">Stuff made by <Link href="/about">Damian Moore</Link></h2>
       </div>
     </header>
     <style jsx>{`
@@ -27,7 +27,7 @@ const Header = () => (
         font-weight: 400;
         vertical-align: top;
       }
-      #header a {
+      #header :global(a) {
         color: rgba(255,255,255,0.33);
       }
       @media only screen and (max-width: 600px) {

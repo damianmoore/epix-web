@@ -1,22 +1,13 @@
-import React from 'react'
-import App from 'next/app'
+import { useEffect } from 'react'
 import Router from 'next/router'
 import { trackPageView } from '../helpers'
 
 
-class MyApp extends App {
-  render() {
-    const { Component, pageProps, router } = this.props
-    return (
-      <Component {...pageProps} key={router.pathname} />
-    )
-  }
+export default function MyApp({ Component, pageProps, router }) {
+  useEffect(() => {
+    Router.events.on('routeChangeComplete', trackPageView)
+    return () => Router.events.off('routeChangeComplete', trackPageView)
+  }, [])
 
-  componentDidMount() {
-    Router.onRouteChangeComplete = url => {
-      trackPageView(url);
-    }
-  }
+  return <Component {...pageProps} key={router.pathname} />
 }
-
-export default MyApp 

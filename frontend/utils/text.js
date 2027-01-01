@@ -1,6 +1,11 @@
-import marked from 'marked'
+import { marked } from 'marked'
+import { gfmHeadingId } from 'marked-gfm-heading-id'
 
 import GalleryImages from '../components/GalleryImages'
+
+
+// Keep id attributes on headings so that links to sections continue to work
+marked.use(gfmHeadingId())
 
 
 export function prettyDuration(ms) {
@@ -25,7 +30,7 @@ export function markdownToReact(content) {
       return <GalleryImages images={images} key={index} />
     }
     else {
-      return <div dangerouslySetInnerHTML={{ __html:  marked(el) }} key={index} />
+      return <div dangerouslySetInnerHTML={{ __html:  marked.parse(el) }} key={index} />
     }
   })
   return contentElements

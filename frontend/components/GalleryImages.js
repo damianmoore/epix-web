@@ -1,49 +1,53 @@
-import React, { useState, useCallback } from "react"
-import Gallery from "react-photo-gallery"
-import Carousel, { Modal, ModalGateway } from "react-images"
+import { useState } from 'react'
+import { RowsPhotoAlbum } from 'react-photo-album'
+import Lightbox from 'yet-another-react-lightbox'
+import Counter from 'yet-another-react-lightbox/plugins/counter'
+import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen'
+import 'react-photo-album/rows.css'
+import 'yet-another-react-lightbox/styles.css'
+import 'yet-another-react-lightbox/plugins/counter.css'
 
 
-const GalleryImages = props => {
-  let photos = props.images
+// The API returns srcSet entries as strings like "/path/image.jpg 500w"
+function parseSrcSet(image) {
+  return (image.srcSet || []).map(entry => {
+    const [, src, width] = entry.match(/^(.+) (\d+)w$/)
+    return {
+      src,
+      width: Number(width),
+      height: Math.round(width * image.height / image.width),
+    }
+  })
+}
 
-  const [currentImage, setCurrentImage] = React.useState(0)
-  const [viewerIsOpen, setViewerIsOpen] = React.useState(false)
-
-  const openLightbox = useCallback((event, { photo, index }) => {
-    setCurrentImage(index)
-    setViewerIsOpen(true)
-  }, [])
-
-  const closeLightbox = () => {
-    setCurrentImage(0)
-    setViewerIsOpen(false)
-  }
+const GalleryImages = ({ images }) => {
+  const [currentImage, setCurrentImage] = useState(-1)
+  const photos = images.map(image => ({ ...image, srcSet: parseSrcSet(image) }))
 
   return (
     <>
       <div className="gallery">
-        <Gallery photos={photos.map(x => ({
-                  ...x,
-                  sizes: '250px',
-                }))} targetRowHeight={150} onClick={openLightbox} />
-        <ModalGateway>
-          {viewerIsOpen ? (
-            <Modal onClose={closeLightbox}>
-              <Carousel
-                currentIndex={currentImage}
-                views={photos.map(x => ({
-                  ...x,
-                  srcset: x.srcSet,
-                  caption: x.title,
-                }))}
-                />
-            </Modal>
-          ) : null}
-        </ModalGateway>
+        <RowsPhotoAlbum
+          photos={photos}
+          targetRowHeight={150}
+          spacing={4}
+          sizes={{
+            size: '840px',
+            sizes: [{ viewport: '(max-width: 940px)', size: 'calc(100vw - 60px)' }],
+          }}
+          onClick={({ index }) => setCurrentImage(index)}
+        />
+        <Lightbox
+          open={currentImage >= 0}
+          index={currentImage}
+          close={() => setCurrentImage(-1)}
+          slides={photos}
+          plugins={[Counter, Fullscreen]}
+        />
       </div>
       <style jsx>{`
         .gallery {
-          margin: -2px -2px 14px -2px
+          margin: 0 0 16px 0;
         }
       `}</style>
     </>
