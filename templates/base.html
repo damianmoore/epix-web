@@ -13,6 +13,6 @@
   <section id="root"></section>
   <script src="/static/built/commons.chunk.js"></script>
   <script src="/static/built/app.chunk.js"></script>
-  {% include 'snippets/piwik_tracking.html' %}
+  {% if analytics_enabled %}{% include 'snippets/piwik_tracking.html' %}{% endif %}
 </body>
 </html>

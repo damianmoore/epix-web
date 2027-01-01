@@ -17,6 +17,11 @@ _paq.push(['enableLinkTracking']);
 }
 
 const Analytics = props => {
+  // Don't send requests to Matomo during development
+  if (process.env.NODE_ENV !== 'production') {
+    return null
+  }
+
   return (
     <script type="text/javascript" dangerouslySetInnerHTML={initMatomo()} />
   )
