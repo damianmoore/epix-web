@@ -1,13 +1,14 @@
 ---
 import Menu from '@lucide/astro/icons/menu'
 import X from '@lucide/astro/icons/x'
-import logo from '../assets/logo.svg'
+import Logo from '../assets/logo.svg'
 import { bookingLink, mainNav, site } from '../data/site'
 import Button from './Button.astro'
 ---
 
 <header class="wrap">
-  <a class="logo" href="/"><img src={logo.src} width="179" height="80" alt={site.name} /></a>
+  {/* Inline, because an image file may not have loaded when a page transition starts, which makes the logo flicker. */}
+  <a class="logo" href="/" aria-label={site.name}><Logo width="179" height="80" aria-hidden="true" /></a>
 
   <nav class="wide" aria-label="Main">
     {mainNav.map(({ label, href }) => <a href={href}>{label}</a>)}
@@ -45,8 +46,9 @@ import Button from './Button.astro'
     gap: 12px;
     padding-block: var(--bar);
   }
-  .logo { flex: none; }
-  .logo img { width: auto; height: var(--logo); }
+  /* Named, so it holds still while the rest of the page fades. */
+  .logo { flex: none; view-transition-name: logo; }
+  .logo :global(svg) { width: auto; height: var(--logo); }
 
   .wide { display: flex; align-items: center; gap: clamp(20px, 2.5vw, 36px); }
   .wide > a, .menu > a {
