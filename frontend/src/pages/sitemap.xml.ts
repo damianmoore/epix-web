@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { getPosts } from '../lib/api'
+import { getPosts, postPath } from '../lib/api'
 import { latest } from '../lib/date'
 
 export const prerender = false
@@ -11,10 +11,9 @@ export const GET: APIRoute = async ({ site }) => {
     { path: '/about' },
     { path: '/projects', modified: latest(posts.map(({ updated }) => updated)) },
     // Photo albums don't have a page of their own.
-    ...posts.filter(({ type }) => type !== 'photos').map(({ type, slug, updated }) => ({
-      path: `/${type}/${encodeURIComponent(slug)}`,
-      modified: new Date(updated),
-    })),
+    ...posts.flatMap(({ type, slug, updated }) => (
+      type === 'photos' ? [] : [{ path: postPath(type, slug), modified: new Date(updated) }]
+    )),
   ]
   const urls = pages.map(({ path, modified }) =>
     `<url><loc>${new URL(path, site)}</loc>${modified ? `<lastmod>${modified.toISOString()}</lastmod>` : ''}</url>`,

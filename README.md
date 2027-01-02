@@ -20,6 +20,6 @@ The site is built with [Astro](https://astro.build/) and lives in `frontend/`. D
 - `src/styles/tokens.css` has the Night shift style guide's colours and type scale.
 - `src/lib/spheres/` is the WebGL: one shader, and one file per scene in `scenes/`. It has no dependencies.
 
-The homepage and About are built ahead of time and served by nginx. `/projects`, `/blog/…` and `/project/…` are rendered on request from the API.
+The homepage and About are built ahead of time and served by nginx. `/projects`, `/blog/…` and `/projects/…` are rendered on request from the API.
 
 Source changes show up straight away in local development. After changing `frontend/package.json`, run `make build` again.

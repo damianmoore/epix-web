@@ -1,6 +1,6 @@
 ---
 import Document from '../layouts/Document.astro'
-import { getPosts, type Post } from '../lib/api'
+import { getPosts, postPath, type Post } from '../lib/api'
 import { longDate } from '../lib/date'
 import { curlyQuotes, describePost, parsePost } from '../lib/markdown'
 import Gallery from './Gallery.astro'
@@ -16,7 +16,7 @@ const description = describePost(post.content)
 
 // Photo albums don't have a page of their own. The post is still worth showing if the list fails.
 const posts = (await getPosts().catch(() => []))
-  .filter(({ type }) => type !== 'photos')
+  .flatMap((other) => (other.type === 'photos' ? [] : [{ ...other, type: other.type }]))
   .sort((a, b) => b.created.localeCompare(a.created))
 const index = posts.findIndex(({ type, slug }) => type === post.type && slug === post.slug)
 const neighbours = index < 0 ? [] : [
@@ -41,7 +41,7 @@ const neighbours = index < 0 ? [] : [
   {neighbours.some(({ post }) => post) && (
     <nav class="more" aria-label="More projects and notes">
       {neighbours.map(({ label, post }) => post && (
-        <a class={label.toLowerCase()} href={`/${post.type}/${post.slug}`}>
+        <a class={label.toLowerCase()} href={postPath(post.type, post.slug)}>
           <span>{label}</span> <strong>{curlyQuotes(post.name)}</strong>
         </a>
       ))}

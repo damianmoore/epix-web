@@ -1,5 +1,5 @@
 ---
-import type { PostSummary } from '../lib/api'
+import { postPath, type PostSummary } from '../lib/api'
 
 interface Props {
   post: PostSummary
@@ -9,7 +9,7 @@ interface Props {
 
 const { post, eager = false } = Astro.props
 // Photo albums don't have a page of their own.
-const href = post.type === 'photos' ? undefined : `/${post.type}/${post.slug}`
+const href = post.type === 'photos' ? undefined : postPath(post.type, post.slug)
 ---
 
 <li class="card">

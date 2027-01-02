@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 import { feedPath, pages, site as studio } from '../../data/site'
-import { getPost, getPosts } from '../../lib/api'
+import { getPost, getPosts, postPath } from '../../lib/api'
 import { latest } from '../../lib/date'
 import { curlyQuotes, describePost } from '../../lib/markdown'
 
@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     // The same summary as the page's own description. The list's one runs headings and links together.
     const post = await getPost(type, slug)
     const description = (post && describePost(post.content)) ?? summary ?? ''
-    const url = escape(new URL(`/${type}/${encodeURIComponent(slug)}`, site).href)
+    const url = escape(new URL(postPath(type, slug), site).href)
     // Readers treat descriptions as HTML, so text is escaped once for HTML and again for XML.
     return `<item><title>${escape(curlyQuotes(name))}</title><link>${url}</link><guid isPermaLink="true">${url}</guid>`
       + `<pubDate>${rssDate(new Date(created))}</pubDate><dc:creator>Damian Moore</dc:creator>`

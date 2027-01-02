@@ -26,6 +26,10 @@ export interface Post {
   updated: string
 }
 
+/** The path of a post's own page. Projects sit under their list at /projects. */
+export const postPath = (type: 'blog' | 'project', slug: string) =>
+  `/${type === 'project' ? 'projects' : type}/${encodeURIComponent(slug)}`
+
 async function get<T>(path: string): Promise<T | null> {
   const response = await fetch(`${API_URL}/api/${path}/`, { signal: AbortSignal.timeout(8000) })
   if (response.status === 404) return null
