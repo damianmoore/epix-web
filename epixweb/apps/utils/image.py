@@ -35,6 +35,7 @@ def gallery_dir(path):
                 ],
                 'width': file.width,
                 'height': file.height,
+                'alt': file.default_alt_text or '',
             })
     except filer.models.foldermodels.Folder.DoesNotExist:
         pass

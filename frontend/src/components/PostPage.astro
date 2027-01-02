@@ -36,7 +36,7 @@ const neighbours = index < 0 ? [] : [
   <h1>{name}</h1>
   <p class="date"><time datetime={post.created}>{longDate(post.created)}</time></p>
   {blocks.map((block) => (
-    block.type === 'gallery' ? <Gallery images={block.images} /> : <div class="text" set:html={block.html} />
+    block.type === 'gallery' ? <Gallery images={block.images} name={name} /> : <div class="text" set:html={block.html} />
   ))}
   {neighbours.some(({ post }) => post) && (
     <nav class="more" aria-label="More projects and notes">

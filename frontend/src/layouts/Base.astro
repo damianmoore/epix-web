@@ -91,7 +91,7 @@ const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c')
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    {Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={jsonLd(organisation)} />}
+    {canonical.pathname === '/' && <script is:inline type="application/ld+json" set:html={jsonLd(organisation)} />}
     {article && <script is:inline type="application/ld+json" set:html={jsonLd(article)} />}
     <Analytics />
   </head>

@@ -7,6 +7,8 @@ export interface GalleryImage {
   srcSet?: string[]
   width: number
   height: number
+  /** Empty unless it was filled in when the photo was uploaded. */
+  alt?: string
 }
 
 export type Block = { type: 'html'; html: string } | { type: 'gallery'; images: GalleryImage[] }
@@ -42,11 +44,18 @@ export function describePost(content: string): string | undefined {
   return `${text.slice(0, 199).replace(/[\s,.;:–—-]*\s\S*$/, '')}…`
 }
 
+function renderMarkdown(text: string, shift: number): string {
+  const html = marked.parse(text, { async: false })
+  return shift ? html.replace(/<(\/?)h([1-5])(?=[ >])/g, (_, slash: string, level: string) => `<${slash}h${Number(level) + shift}`) : html
+}
+
 /** Splits a post into HTML and the image galleries that Django expands from [!gallery-dir]. */
 export function parsePost(content: string): Block[] {
+  // The page's title is its only h1, so posts that use them have every heading moved down a level.
+  const shift = marked.lexer(content).some((token) => token.type === 'heading' && token.depth === 1) ? 1 : 0
   return content.split(GALLERY).flatMap((part): Block[] => {
     const images = part.match(/^\[!gallery-images (.+\])\]$/)?.[1]
     if (images) return [{ type: 'gallery', images: JSON.parse(images) as GalleryImage[] }]
-    return part.trim() ? [{ type: 'html', html: marked.parse(part, { async: false }) }] : []
+    return part.trim() ? [{ type: 'html', html: renderMarkdown(part, shift) }] : []
   })
 }

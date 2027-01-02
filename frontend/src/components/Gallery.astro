@@ -8,9 +8,11 @@ import { rows } from '../lib/rows'
 /** Full rows of photos, arranged once for wide screens and once for phones. Each opens in a viewer, or as a plain image without JavaScript. */
 interface Props {
   images: GalleryImage[]
+  /** The post's name, which describes photos that have no alt text of their own. */
+  name: string
 }
 
-const { images } = Astro.props
+const { images, name } = Astro.props
 const ratios = images.map(({ width, height }) => width / height)
 const wide = rows(ratios, 4.4)
 const narrow = rows(ratios, 2.2)
@@ -19,6 +21,7 @@ const photos = images.map((image, i) => {
   const n = narrow.places[i] ?? { share: 1, count: 1 }
   return {
     ...image,
+    alt: image.alt || `${name}, photo ${i + 1} of ${images.length}`,
     style: `--ratio: ${image.width / image.height}; --wide: ${w.share}; --wide-count: ${w.count}; --narrow: ${n.share}; --narrow-count: ${n.count}`,
     sizes: `(max-width: 600px) ${Math.ceil(n.share * 100)}vw, ${Math.ceil(w.share * 1280)}px`,
   }
@@ -28,10 +31,10 @@ const photos = images.map((image, i) => {
 {images.length > 0 && (
   <photo-gallery>
     <ul class="photos" style={`--tallest: ${wide.tallest}`}>
-      {photos.map(({ src, srcSet, width, height, style, sizes }, i) => (
+      {photos.map(({ src, srcSet, width, height, alt, style, sizes }, i) => (
         <li style={style}>
           <a href={src} aria-label={`Open photo ${i + 1} of ${images.length}`}>
-            <img src={src} srcset={srcSet?.join(', ')} sizes={sizes} {width} {height} alt="" loading="lazy" />
+            <img src={src} srcset={srcSet?.join(', ')} sizes={sizes} {width} {height} {alt} loading="lazy" />
           </a>
         </li>
       ))}
@@ -66,6 +69,7 @@ const photos = images.map((image, i) => {
         image.sizes = '100vw'
         image.srcset = thumbnail.srcset
         image.src = thumbnail.src
+        image.alt = thumbnail.alt
         counter.textContent = `${current + 1} of ${links.length}`
       }
 

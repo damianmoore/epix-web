@@ -91,7 +91,7 @@ def posts(request):
 
 
 def blog(request, slug):
-    post = get_object_or_404(Post, slug=slug)
+    post = get_object_or_404(Post, slug=slug, status='published')
 
     data = {
         'name':     post.title,
@@ -105,7 +105,7 @@ def blog(request, slug):
 
 
 def project(request, slug):
-    post = get_object_or_404(Project, slug=slug)
+    post = get_object_or_404(Project, slug=slug, status='published')
 
     data = {
         'name':     post.title,
