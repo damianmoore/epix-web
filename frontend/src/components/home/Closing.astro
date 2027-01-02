@@ -29,15 +29,21 @@ import TextLink from '../TextLink.astro'
   p { max-width: 620px; margin: 32px auto 0; font-size: var(--lead); line-height: 1.45; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 28px; margin-top: 32px; }
   .stage { position: relative; height: clamp(185px, 18vw, 396px); margin-top: 48px; }
-  /* Fades the still poster into the footer, as the shader does for the live one. */
+  /* Fades the spheres and the backdrop into the footer, so the rising horizon never meets a hard
+     edge. The stops ease in and out, as a plain two-stop fade shows where it starts. */
   .stage::after {
     content: '';
     position: absolute;
     inset: 45% 0 0;
-    background: linear-gradient(transparent, var(--pitch));
-    transition: opacity 400ms ease-out;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--pitch) 10%, transparent) 20%,
+      color-mix(in srgb, var(--pitch) 35%, transparent) 40%,
+      color-mix(in srgb, var(--pitch) 65%, transparent) 60%,
+      color-mix(in srgb, var(--pitch) 90%, transparent) 80%,
+      var(--pitch)
+    );
   }
-  section[data-spheres='live'] .stage::after { opacity: 0; }
   /* Below this the floating spheres come in level with the email address. */
   @media (max-width: 1199px) {
     .stage { margin-top: 136px; }
