@@ -18,6 +18,7 @@ export const takeover: SceneFactory = (section) => {
   let scale = 1
 
   return {
+    scrolls: true,
     merge: () => 40 * scale,
     update({ time, delta, width, height, top: canvasTop, viewportHeight }) {
       const arrived = steps.map((step, i) => {

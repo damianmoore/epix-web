@@ -15,6 +15,8 @@ export const pipeline: SceneFactory = (section) => {
   let position = 0
 
   return {
+    scrolls: true,
+    rests: true,
     merge: () => 1,
     update({ delta, width, height, top, viewportHeight }) {
       const column = height > width

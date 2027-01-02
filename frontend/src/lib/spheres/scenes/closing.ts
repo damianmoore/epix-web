@@ -16,6 +16,7 @@ export const closing: SceneFactory = () => {
   const gathered = floating.map(() => 0)
 
   return {
+    scrolls: true,
     merge: () => 36 * scale,
     update({ time, delta, width, stage, top, viewportHeight }) {
       scale = width / HORIZON.width

@@ -37,6 +37,10 @@ export interface Scene {
   /** How far apart two balls start to merge. */
   merge: (frame: Frame) => number
   update: (frame: Frame) => Ball[]
+  /** Set when the scroll position moves the balls, so they answer it without delay. */
+  scrolls?: boolean
+  /** Set when nothing moves once the balls have caught up with the scroll position, so the scene can stop. */
+  rests?: boolean
 }
 
 /** Builds a scene for one section, and may set attributes on that section's elements. */
